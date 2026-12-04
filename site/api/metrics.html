@@ -1,0 +1,462 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Metrics &mdash; scikit-lego 0.5.2 documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <script type="text/javascript" src="../_static/js/modernizr.min.js"></script>
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+        <script type="text/javascript" src="../_static/jquery.js"></script>
+        <script type="text/javascript" src="../_static/underscore.js"></script>
+        <script type="text/javascript" src="../_static/doctools.js"></script>
+        <script type="text/javascript" src="../_static/language_data.js"></script>
+        <script async="async" type="text/javascript" src="https://assets.readthedocs.org/static/javascript/readthedocs-doc-embed.js"></script>
+        <script async="async" type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-AMS-MML_HTMLorMML"></script>
+        <script type="text/x-mathjax-config">MathJax.Hub.Config({"tex2jax": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true, "ignoreClass": "document", "processClass": "math|output_area"}})</script>
+    
+    <script type="text/javascript" src="../_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/css/custom.css" type="text/css" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Mixture" href="mixture.html" />
+    <link rel="prev" title="Meta" href="meta.html" /> 
+
+<!-- RTD Extra Head -->
+
+<!-- 
+Always link to the latest version, as canonical.
+http://docs.readthedocs.org/en/latest/canonical.html
+-->
+<link rel="canonical" href="https://scikit-lego.readthedocs.io/en/latest/api/metrics.html" />
+
+<link rel="stylesheet" href="https://assets.readthedocs.org/static/css/readthedocs-doc-embed.css" type="text/css" />
+
+<script type="text/javascript" src="../_static/readthedocs-data.js"></script>
+
+<!-- Add page-specific data, which must exist in the page js, not global -->
+<script type="text/javascript">
+READTHEDOCS_DATA['page'] = "api/metrics"
+READTHEDOCS_DATA['source_suffix'] = ".rst"
+</script>
+
+<script type="text/javascript" src="https://assets.readthedocs.org/static/javascript/readthedocs-analytics.js" async="async"></script>
+
+<!-- end RTD <extrahead> -->
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="../index.html" class="icon icon-home"> scikit-lego
+          
+
+          
+          </a>
+
+          
+            
+            
+            
+              <div class="version">
+                latest
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <p class="caption"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contribution.html">Contribution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets.html">Datasets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../linear-models.html">Linear Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mixture-methods.html">Mixture Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../naive-bayes.html">Naive Bayes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../meta.html">Meta Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../fairness.html">Fairness</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../outliers.html">Outliers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../timegapsplit.html">Cross Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../preprocessing.html">Preprocessing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../debug_pipeline.html">Debug pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pandas_pipeline.html">Pandas pipelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributors.html">Hall of Fame</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rstudio.html">Lego in Rstudio</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">API Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="base.html">Base</a></li>
+<li class="toctree-l2"><a class="reference internal" href="common.html">Common</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datasets.html">Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="decomposition.html">Decomposition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dummy.html">Dummy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linear_model.html">Linear Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="meta.html">Meta</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Metrics</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="mixture.html">Mixture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model_selection.html">Model Selection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="naive_bayes.html">Naive Bayes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pandas_utils.html">Pandas Utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pipeline.html">Pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="preprocessing.html">Preprocessing</a></li>
+</ul>
+</li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">scikit-lego</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="modules.html">API Reference</a> &raquo;</li>
+        
+      <li>Metrics</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+            
+              <a href="https://github.com/koaning/scikit-lego/blob/master/doc/api/metrics.rst" class="fa fa-github"> Edit on GitHub</a>
+            
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  
+<style>
+/* CSS overrides for sphinx_rtd_theme */
+
+/* 24px margin */
+.nbinput.nblast,
+.nboutput.nblast {
+    margin-bottom: 19px;  /* padding has already 5px */
+}
+
+/* ... except between code cells! */
+.nblast + .nbinput {
+    margin-top: -19px;
+}
+
+.admonition > p:before {
+    margin-right: 4px;  /* make room for the exclamation icon */
+}
+
+/* Fix math alignment, see https://github.com/rtfd/sphinx_rtd_theme/pull/686 */
+.math {
+    text-align: unset;
+}
+</style>
+<div class="section" id="module-sklego.metrics">
+<span id="metrics"></span><h1>Metrics<a class="headerlink" href="#module-sklego.metrics" title="Permalink to this headline">¶</a></h1>
+<dl class="function">
+<dt id="sklego.metrics.correlation_score">
+<code class="descclassname">sklego.metrics.</code><code class="descname">correlation_score</code><span class="sig-paren">(</span><em>column</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/metrics.html#correlation_score"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.metrics.correlation_score" title="Permalink to this definition">¶</a></dt>
+<dd><p>The correlation score can score how well the estimator predictions correlate with a given column.
+This is especially useful to use in situations where “fairness” is a theme.</p>
+<p><cite>correlation_score</cite> takes a column on which to calculate the correlation and returns a metric function</p>
+<p>Usage:
+<cite>correlation_score(‘gender’)(clf, X, y)</cite></p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>column</strong> – Name of the column (when X is a dataframe) or the index of the column (when X is a numpy array).</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body">A function which calculates the negative correlation between estimator.predict(X) and X[column]
+(in gridsearch, larger is better and we want to typically punish correlation).</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="function">
+<dt id="sklego.metrics.equal_opportunity_score">
+<code class="descclassname">sklego.metrics.</code><code class="descname">equal_opportunity_score</code><span class="sig-paren">(</span><em>sensitive_column</em>, <em>positive_target=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/metrics.html#equal_opportunity_score"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.metrics.equal_opportunity_score" title="Permalink to this definition">¶</a></dt>
+<dd><p>The equality opportunity score calculates the ratio between the probability of a <strong>true positive</strong> outcome
+given the sensitive attribute (column) being true and the same probability given the
+sensitive attribute being false.</p>
+<div class="math notranslate nohighlight">
+\[\min \left(\frac{P(\hat{y}=1 | z=1, y=1)}{P(\hat{y}=1 | z=0, y=1)},
+\frac{P(\hat{y}=1 | z=0, y=1)}{P(\hat{y}=1 | z=1, y=1)}\right)\]</div>
+<p>This is especially useful to use in situations where “fairness” is a theme.</p>
+<p>Usage:
+<cite>equal_opportunity_score(‘gender’)(clf, X, y)</cite></p>
+<p>Source:
+- M. Hardt, E. Price and N. Srebro (2016), Equality of Opportunity in Supervised Learning</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>sensitive_column</strong> – Name of the column containing the binary sensitive attribute (when X is a dataframe)
+or the index of the column (when X is a numpy array).</li>
+<li><strong>positive_target</strong> – The name of the class which is associated with a positive outcome</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last">a function (clf, X, y_true) -&gt; float that calculates the equal opportunity score for z = column</p>
+</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="function">
+<dt id="sklego.metrics.p_percent_score">
+<code class="descclassname">sklego.metrics.</code><code class="descname">p_percent_score</code><span class="sig-paren">(</span><em>sensitive_column</em>, <em>positive_target=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/metrics.html#p_percent_score"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.metrics.p_percent_score" title="Permalink to this definition">¶</a></dt>
+<dd><p>The p_percent score calculates the ratio between the probability of a positive outcome
+given the sensitive attribute (column) being true and the same probability given the
+sensitive attribute being false.</p>
+<div class="math notranslate nohighlight">
+\[\min \left(\frac{P(\hat{y}=1 | z=1)}{P(\hat{y}=1 | z=0)}, \frac{P(\hat{y}=1 | z=0)}{P(\hat{y}=1 | z=1)}\right)\]</div>
+<p>This is especially useful to use in situations where “fairness” is a theme.</p>
+<p>Usage:
+<cite>p_percent_score(‘gender’)(clf, X, y)</cite></p>
+<p>source:
+- M. Zafar et al. (2017), Fairness Constraints: Mechanisms for Fair Classification</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>sensitive_column</strong> – Name of the column containing the binary sensitive attribute (when X is a dataframe)
+or the index of the column (when X is a numpy array).</li>
+<li><strong>positive_target</strong> – The name of the class which is associated with a positive outcome</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last">a function (clf, X, y_true) -&gt; float that calculates the p percent score for z = column</p>
+</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="function">
+<dt id="sklego.metrics.subset_score">
+<code class="descclassname">sklego.metrics.</code><code class="descname">subset_score</code><span class="sig-paren">(</span><em>subset_picker: Callable</em>, <em>score: Callable</em>, <em>**kwargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/metrics.html#subset_score"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.metrics.subset_score" title="Permalink to this definition">¶</a></dt>
+<dd><p>Returns a method that applies the passed score only to a specific subset. The subset picker
+is a method that is passed the corresponding X and y_true and returns a one-dimensional
+boolean vector where every element corresponds to a row in the data. Only the elements
+with a True value are taken into account for the passed score, representing a filter.</p>
+<p>This allows users to have an easy approach to measuring metrics over different slices of
+the population which can give insights into the model performance, either specifically for
+fairness or in general.</p>
+<p>Usage:
+<cite>subset_score(lambda X, y_true: X[‘column’] == ‘A’, accuracy_score)(clf, X, y)</cite></p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>subset_picker</strong> – Method that returns a boolean mask that is used for slicing the samples</li>
+<li><strong>score</strong> – The score that needs to be applied to the subset</li>
+<li><strong>kwargs</strong> – Additional keyword arguments to pass to score</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last">a function that calculates the passed score for the subset</p>
+</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<div class="toctree-wrapper compound">
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="mixture.html" class="btn btn-neutral float-right" title="Mixture" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="meta.html" class="btn btn-neutral float-left" title="Meta" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2019, Vincent, Matthijs and ManyOthers[tm]
+      
+        <span class="commit">
+          Revision <code>779a58d4</code>.
+        </span>
+      
+
+    </p>
+  </div>
+  Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> Read the Docs</span>
+      v: latest
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      <dl>
+        <dt>Versions</dt>
+        
+          <dd><a href="/en/latest/">latest</a></dd>
+        
+          <dd><a href="/en/stable/">stable</a></dd>
+        
+      </dl>
+      <dl>
+        <dt>Downloads</dt>
+        
+          <dd><a href="//scikit-lego.readthedocs.io/_/downloads/en/latest/htmlzip/">html</a></dd>
+        
+      </dl>
+      <dl>
+        <dt>On Read the Docs</dt>
+          <dd>
+            <a href="//readthedocs.org/projects/scikit-lego/?fromdocs=scikit-lego">Project Home</a>
+          </dd>
+          <dd>
+            <a href="//readthedocs.org/builds/scikit-lego/?fromdocs=scikit-lego">Builds</a>
+          </dd>
+      </dl>
+      <hr/>
+      Free document hosting provided by <a href="http://www.readthedocs.org">Read the Docs</a>.
+
+    </div>
+  </div>
+
+
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+ 
+<script>
+  (function (w,d,s,o,f,js,fjs) {
+  w[o] = w[o] || function () { (w[o].q = w[o].q || []).push(arguments) };
+  js = d.createElement(s), fjs = d.getElementsByTagName(s)[0];
+  js.id = o; js.src = f; js.async = 1; fjs.parentNode.insertBefore(js, fjs);
+  }(window, document, 'script', 'plausible', 'https://plausible.io/js/p.js'));
+
+  plausible('page')
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,901 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Meta &mdash; scikit-lego 0.5.2 documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <script type="text/javascript" src="../_static/js/modernizr.min.js"></script>
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+        <script type="text/javascript" src="../_static/jquery.js"></script>
+        <script type="text/javascript" src="../_static/underscore.js"></script>
+        <script type="text/javascript" src="../_static/doctools.js"></script>
+        <script type="text/javascript" src="../_static/language_data.js"></script>
+        <script async="async" type="text/javascript" src="https://assets.readthedocs.org/static/javascript/readthedocs-doc-embed.js"></script>
+        <script async="async" type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-AMS-MML_HTMLorMML"></script>
+        <script type="text/x-mathjax-config">MathJax.Hub.Config({"tex2jax": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true, "ignoreClass": "document", "processClass": "math|output_area"}})</script>
+    
+    <script type="text/javascript" src="../_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/css/custom.css" type="text/css" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Metrics" href="metrics.html" />
+    <link rel="prev" title="Linear Model" href="linear_model.html" /> 
+
+<!-- RTD Extra Head -->
+
+<!-- 
+Always link to the latest version, as canonical.
+http://docs.readthedocs.org/en/latest/canonical.html
+-->
+<link rel="canonical" href="https://scikit-lego.readthedocs.io/en/latest/api/meta.html" />
+
+<link rel="stylesheet" href="https://assets.readthedocs.org/static/css/readthedocs-doc-embed.css" type="text/css" />
+
+<script type="text/javascript" src="../_static/readthedocs-data.js"></script>
+
+<!-- Add page-specific data, which must exist in the page js, not global -->
+<script type="text/javascript">
+READTHEDOCS_DATA['page'] = "api/meta"
+READTHEDOCS_DATA['source_suffix'] = ".rst"
+</script>
+
+<script type="text/javascript" src="https://assets.readthedocs.org/static/javascript/readthedocs-analytics.js" async="async"></script>
+
+<!-- end RTD <extrahead> -->
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="../index.html" class="icon icon-home"> scikit-lego
+          
+
+          
+          </a>
+
+          
+            
+            
+            
+              <div class="version">
+                latest
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <p class="caption"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contribution.html">Contribution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets.html">Datasets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../linear-models.html">Linear Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mixture-methods.html">Mixture Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../naive-bayes.html">Naive Bayes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../meta.html">Meta Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../fairness.html">Fairness</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../outliers.html">Outliers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../timegapsplit.html">Cross Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../preprocessing.html">Preprocessing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../debug_pipeline.html">Debug pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pandas_pipeline.html">Pandas pipelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributors.html">Hall of Fame</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rstudio.html">Lego in Rstudio</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">API Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="base.html">Base</a></li>
+<li class="toctree-l2"><a class="reference internal" href="common.html">Common</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datasets.html">Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="decomposition.html">Decomposition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dummy.html">Dummy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linear_model.html">Linear Model</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Meta</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="metrics.html">Metrics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mixture.html">Mixture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model_selection.html">Model Selection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="naive_bayes.html">Naive Bayes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pandas_utils.html">Pandas Utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pipeline.html">Pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="preprocessing.html">Preprocessing</a></li>
+</ul>
+</li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">scikit-lego</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="modules.html">API Reference</a> &raquo;</li>
+        
+      <li>Meta</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+            
+              <a href="https://github.com/koaning/scikit-lego/blob/master/doc/api/meta.rst" class="fa fa-github"> Edit on GitHub</a>
+            
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  
+<style>
+/* CSS overrides for sphinx_rtd_theme */
+
+/* 24px margin */
+.nbinput.nblast,
+.nboutput.nblast {
+    margin-bottom: 19px;  /* padding has already 5px */
+}
+
+/* ... except between code cells! */
+.nblast + .nbinput {
+    margin-top: -19px;
+}
+
+.admonition > p:before {
+    margin-right: 4px;  /* make room for the exclamation icon */
+}
+
+/* Fix math alignment, see https://github.com/rtfd/sphinx_rtd_theme/pull/686 */
+.math {
+    text-align: unset;
+}
+</style>
+<div class="section" id="module-sklego.meta">
+<span id="meta"></span><h1>Meta<a class="headerlink" href="#module-sklego.meta" title="Permalink to this headline">¶</a></h1>
+<dl class="class">
+<dt id="sklego.meta.ConfusionBalancer">
+<em class="property">class </em><code class="descclassname">sklego.meta.</code><code class="descname">ConfusionBalancer</code><span class="sig-paren">(</span><em>estimator</em>, <em>alpha: float = 0.5</em>, <em>cfm_smooth=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/meta/confusion_balancer.html#ConfusionBalancer"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.meta.ConfusionBalancer" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">sklearn.base.BaseEstimator</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">sklearn.base.ClassifierMixin</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">sklearn.base.MetaEstimatorMixin</span></code></p>
+<p>The ConfusionBalancer attempts to give it’s child estimator a more balanced
+output by learning from the confusion matrix during training. The idea is that
+the confusion matrix calculates P(C_i | M_i) where C_i is the actual class and
+M_i is the class that the underlying model gives. We use these probabilities to
+attempt a more balanced prediction by averaging the correction from the confusion
+matrix with the original probabilities.</p>
+<div class="math notranslate nohighlight">
+\[p(      ext{class_j}) = lpha p(        ext{model}_j) + (1-lpha) p(    ext{class_j} |  ext{model}_j) p(        ext{model}_j)\]</div>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>model</strong> – a scikit learn compatible classification model that has predict_proba</li>
+<li><strong>alpha</strong> – a hyperparameter between 0 and 1, determines how much to apply smoothing</li>
+<li><strong>cfm_smooth</strong> – a smoothing parameter for the confusion matrices to ensure zeros don’t exist</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<dl class="method">
+<dt id="sklego.meta.ConfusionBalancer.fit">
+<code class="descname">fit</code><span class="sig-paren">(</span><em>X</em>, <em>y</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/meta/confusion_balancer.html#ConfusionBalancer.fit"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.meta.ConfusionBalancer.fit" title="Permalink to this definition">¶</a></dt>
+<dd><p>Fit the data.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>X</strong> – array-like, shape=(n_columns, n_samples,) training data.</li>
+<li><strong>y</strong> – array-like, shape=(n_samples,) training data.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last">Returns an instance of self.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="method">
+<dt id="sklego.meta.ConfusionBalancer.predict">
+<code class="descname">predict</code><span class="sig-paren">(</span><em>X</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/meta/confusion_balancer.html#ConfusionBalancer.predict"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.meta.ConfusionBalancer.predict" title="Permalink to this definition">¶</a></dt>
+<dd><p>Predict new data.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>X</strong> – array-like, shape=(n_columns, n_samples,) training data.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body">array, shape=(n_samples,) the predicted data</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="method">
+<dt id="sklego.meta.ConfusionBalancer.predict_proba">
+<code class="descname">predict_proba</code><span class="sig-paren">(</span><em>X</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/meta/confusion_balancer.html#ConfusionBalancer.predict_proba"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.meta.ConfusionBalancer.predict_proba" title="Permalink to this definition">¶</a></dt>
+<dd><p>Predict new data, with probabilities</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>X</strong> – array-like, shape=(n_columns, n_samples,) training data.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body">array, shape=(n_samples, n_classes) the predicted data</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="class">
+<dt id="sklego.meta.DecayEstimator">
+<em class="property">class </em><code class="descclassname">sklego.meta.</code><code class="descname">DecayEstimator</code><span class="sig-paren">(</span><em>model</em>, <em>decay: float = 0.999</em>, <em>decay_func='exponential'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/meta/decay_estimator.html#DecayEstimator"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.meta.DecayEstimator" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">sklearn.base.BaseEstimator</span></code></p>
+<p>Morphs an estimator suchs that the training weights can be
+adapted to ensure that points that are far away have less weight.
+Note that it is up to the user to sort the dataset appropriately.
+This meta estimator will only work for estimators that have a
+“sample_weights” argument in their <cite>.fit()</cite> method.</p>
+<p>The DecayEstimator will use exponential decay to weight the parameters.</p>
+<p>w_{t-1} = decay * w_{t}</p>
+<dl class="method">
+<dt id="sklego.meta.DecayEstimator.fit">
+<code class="descname">fit</code><span class="sig-paren">(</span><em>X</em>, <em>y</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/meta/decay_estimator.html#DecayEstimator.fit"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.meta.DecayEstimator.fit" title="Permalink to this definition">¶</a></dt>
+<dd><p>Fit the data after adapting the same weight.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>X</strong> – array-like, shape=(n_columns, n_samples,) training data.</li>
+<li><strong>y</strong> – array-like, shape=(n_samples,) training data.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last">Returns an instance of self.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="method">
+<dt id="sklego.meta.DecayEstimator.predict">
+<code class="descname">predict</code><span class="sig-paren">(</span><em>X</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/meta/decay_estimator.html#DecayEstimator.predict"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.meta.DecayEstimator.predict" title="Permalink to this definition">¶</a></dt>
+<dd><p>Predict new data.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>X</strong> – array-like, shape=(n_columns, n_samples,) training data.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body">array, shape=(n_samples,) the predicted data</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="method">
+<dt id="sklego.meta.DecayEstimator.score">
+<code class="descname">score</code><span class="sig-paren">(</span><em>X</em>, <em>y</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/meta/decay_estimator.html#DecayEstimator.score"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.meta.DecayEstimator.score" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="class">
+<dt id="sklego.meta.EstimatorTransformer">
+<em class="property">class </em><code class="descclassname">sklego.meta.</code><code class="descname">EstimatorTransformer</code><span class="sig-paren">(</span><em>estimator</em>, <em>predict_func='predict'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/meta/estimator_transformer.html#EstimatorTransformer"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.meta.EstimatorTransformer" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">sklearn.base.TransformerMixin</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">sklearn.base.MetaEstimatorMixin</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">sklearn.base.BaseEstimator</span></code></p>
+<p>Allows using an estimator such as a model as a transformer in an earlier step of a pipeline</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>estimator</strong> – An instance of the estimator that should be used for the transformation</li>
+<li><strong>predict_func</strong> – The function called on the estimator when transforming e.g. (<cite>predict</cite>, <cite>predict_proba</cite>)</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<dl class="method">
+<dt id="sklego.meta.EstimatorTransformer.fit">
+<code class="descname">fit</code><span class="sig-paren">(</span><em>X</em>, <em>y</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/meta/estimator_transformer.html#EstimatorTransformer.fit"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.meta.EstimatorTransformer.fit" title="Permalink to this definition">¶</a></dt>
+<dd><p>Fits the estimator</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="sklego.meta.EstimatorTransformer.transform">
+<code class="descname">transform</code><span class="sig-paren">(</span><em>X</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/meta/estimator_transformer.html#EstimatorTransformer.transform"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.meta.EstimatorTransformer.transform" title="Permalink to this definition">¶</a></dt>
+<dd><p>Applies the <cite>predict_func</cite> on the fitted estimator.</p>
+<p>Returns an array of shape <cite>(X.shape[0], )</cite>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="function">
+<dt id="sklego.meta.GroupedEstimator">
+<code class="descclassname">sklego.meta.</code><code class="descname">GroupedEstimator</code><span class="sig-paren">(</span><em>*args</em>, <em>**kwargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/meta/grouped_estimator.html#GroupedEstimator"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.meta.GroupedEstimator" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="class">
+<dt id="sklego.meta.GroupedPredictor">
+<em class="property">class </em><code class="descclassname">sklego.meta.</code><code class="descname">GroupedPredictor</code><span class="sig-paren">(</span><em>estimator</em>, <em>groups</em>, <em>shrinkage=None</em>, <em>use_global_model=True</em>, <em>**shrinkage_kwargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/meta/grouped_predictor.html#GroupedPredictor"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.meta.GroupedPredictor" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">sklearn.base.BaseEstimator</span></code></p>
+<p>Construct an estimator per data group. Splits data by values of a
+single column and fits one estimator per such column.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>estimator</strong> – the model/pipeline to be applied per group</li>
+<li><strong>groups</strong> – the column(s) of the matrix/dataframe to select as a grouping parameter set</li>
+<li><strong>shrinkage</strong> – <p>How to perform shrinkage.
+None: No shrinkage (default)
+{“constant”, “min_n_obs”, “relative”} or a callable
+* constant: shrunk prediction for a level is weighted average of its prediction and its</p>
+<blockquote>
+<div>parents prediction</div></blockquote>
+<ul>
+<li><dl class="first docutils">
+<dt>min_n_obs: shrunk prediction is the prediction for the smallest group with at least</dt>
+<dd>n observations in it</dd>
+</dl>
+</li>
+<li>relative: each group-level is weight according to its size</li>
+<li><dl class="first docutils">
+<dt>function: a function that takes a list of group lengths and returns an array of the</dt>
+<dd>same size with the weights for each group</dd>
+</dl>
+</li>
+</ul>
+</li>
+<li><strong>use_global_model</strong> – With shrinkage: whether to have a model over the entire input as first group
+Without shrinkage: whether or not to fall back to a general model in case the group
+parameter is not found during <cite>.predict()</cite></li>
+<li><strong>**shrinkage_kwargs</strong> – <p>keyword arguments to the shrinkage function</p>
+</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<dl class="method">
+<dt id="sklego.meta.GroupedPredictor.fit">
+<code class="descname">fit</code><span class="sig-paren">(</span><em>X</em>, <em>y=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/meta/grouped_predictor.html#GroupedPredictor.fit"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.meta.GroupedPredictor.fit" title="Permalink to this definition">¶</a></dt>
+<dd><p>Fit the model using X, y as training data. Will also learn the groups that exist within the dataset.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>X</strong> – array-like, shape=(n_columns, n_samples,) training data.</li>
+<li><strong>y</strong> – array-like, shape=(n_samples,) training data.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last">Returns an instance of self.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="method">
+<dt id="sklego.meta.GroupedPredictor.predict">
+<code class="descname">predict</code><span class="sig-paren">(</span><em>X</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/meta/grouped_predictor.html#GroupedPredictor.predict"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.meta.GroupedPredictor.predict" title="Permalink to this definition">¶</a></dt>
+<dd><p>Predict on new data.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>X</strong> – array-like, shape=(n_columns, n_samples,) training data.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body">array, shape=(n_samples,) the predicted data</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="class">
+<dt id="sklego.meta.GroupedTransformer">
+<em class="property">class </em><code class="descclassname">sklego.meta.</code><code class="descname">GroupedTransformer</code><span class="sig-paren">(</span><em>transformer</em>, <em>groups</em>, <em>use_global_model=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/meta/grouped_transformer.html#GroupedTransformer"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.meta.GroupedTransformer" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">sklearn.base.BaseEstimator</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">sklearn.base.TransformerMixin</span></code></p>
+<p>Construct a transformer per data group. Splits data by groups from single or multiple columns
+and transforms remaining columns using the transformers corresponding to the groups.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>transformer</strong> – the transformer to be applied per group</li>
+<li><strong>groups</strong> – the column(s) of the matrix/dataframe to select as a grouping parameter set. If None,
+the transformer will be applied to the entire input without grouping</li>
+<li><strong>use_global_model</strong> – Whether or not to fall back to a general transformation in case a group
+is not found during <cite>.transform()</cite></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<dl class="method">
+<dt id="sklego.meta.GroupedTransformer.fit">
+<code class="descname">fit</code><span class="sig-paren">(</span><em>X</em>, <em>y=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/meta/grouped_transformer.html#GroupedTransformer.fit"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.meta.GroupedTransformer.fit" title="Permalink to this definition">¶</a></dt>
+<dd><p>Fit the transformers to the groups in X</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>X</strong> – Array-like with at least two columns, of which at least one corresponds to groups defined in init,
+and the remaining columns represent the values to transform.</li>
+<li><strong>y</strong> – (Optional) target variable</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="method">
+<dt id="sklego.meta.GroupedTransformer.transform">
+<code class="descname">transform</code><span class="sig-paren">(</span><em>X</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/meta/grouped_transformer.html#GroupedTransformer.transform"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.meta.GroupedTransformer.transform" title="Permalink to this definition">¶</a></dt>
+<dd><p>Fit the transformers to the groups in X</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>X</strong> – Array-like with columns corresponding to the ones in .fit()</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="class">
+<dt id="sklego.meta.OutlierRemover">
+<em class="property">class </em><code class="descclassname">sklego.meta.</code><code class="descname">OutlierRemover</code><span class="sig-paren">(</span><em>outlier_detector</em>, <em>refit=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/meta/outlier_remover.html#OutlierRemover"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.meta.OutlierRemover" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="common.html#sklego.common.TrainOnlyTransformerMixin" title="sklego.common.TrainOnlyTransformerMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">sklego.common.TrainOnlyTransformerMixin</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">sklearn.base.BaseEstimator</span></code></p>
+<p>Removes outliers (train-time only) using the supplied removal model.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>outlier_detector</strong> – must implement <cite>fit</cite> and <cite>predict</cite> methods</li>
+<li><strong>refit</strong> – If True, fits the estimator during pipeline.fit().</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<dl class="method">
+<dt id="sklego.meta.OutlierRemover.fit">
+<code class="descname">fit</code><span class="sig-paren">(</span><em>X</em>, <em>y=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/meta/outlier_remover.html#OutlierRemover.fit"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.meta.OutlierRemover.fit" title="Permalink to this definition">¶</a></dt>
+<dd><p>Calculates the hash of X_train</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="sklego.meta.OutlierRemover.transform_train">
+<code class="descname">transform_train</code><span class="sig-paren">(</span><em>X</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/meta/outlier_remover.html#OutlierRemover.transform_train"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.meta.OutlierRemover.transform_train" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="class">
+<dt id="sklego.meta.SubjectiveClassifier">
+<em class="property">class </em><code class="descclassname">sklego.meta.</code><code class="descname">SubjectiveClassifier</code><span class="sig-paren">(</span><em>estimator</em>, <em>prior</em>, <em>evidence='both'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/meta/subjective_classifier.html#SubjectiveClassifier"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.meta.SubjectiveClassifier" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">sklearn.base.BaseEstimator</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">sklearn.base.ClassifierMixin</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">sklearn.base.MetaEstimatorMixin</span></code></p>
+<p>Corrects predictions of the inner classifier by taking into account a (subjective) prior distribution of the
+classes.</p>
+<p>This can be useful when there is a difference in class distribution between the training data set and
+the real world. Using the confusion matrix of the inner classifier and the prior, the posterior probability for a
+class, given the prediction of the inner classifier, can be computed. The background for this posterior estimation
+is given <cite>in this article &lt;https://lucdemortier.github.io/articles/16/PerformanceMetrics&gt;_</cite>.</p>
+<p>Based on the <cite>evidence</cite> attribute, this meta estimator’s predictions are based on simple weighing of the inner
+estimator’s <cite>predict_proba()</cite> results, the posterior probabilities based on the confusion matrix, or a combination
+of the two approaches.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>estimator</strong> – An sklearn-compatible classifier estimator</li>
+<li><strong>prior</strong> – A dict of class-&gt;frequency representing the prior (a.k.a. subjective real-world) class</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<p>distribution. The class frequencies should sum to 1.
+:param evidence: A string indicating which evidence should be used to correct the inner estimator’s predictions.
+Should be one of ‘predict_proba’, ‘confusion_matrix’, or ‘both’ (default). If <cite>predict_proba</cite>, the inner estimator’s
+<cite>predict_proba()</cite> results are multiplied by the prior distribution. In case of <cite>confusion_matrix</cite>, the inner
+estimator’s discrete predictions are converted to posterior probabilities using the prior and the inner estimator’s
+confusion matrix (obtained from the train data used in <cite>fit()</cite>). In case of <cite>both</cite> (default), the the inner
+estimator’s <cite>predict_proba()</cite> results are multiplied by the posterior probabilities.</p>
+<dl class="attribute">
+<dt id="sklego.meta.SubjectiveClassifier.classes_">
+<code class="descname">classes_</code><a class="headerlink" href="#sklego.meta.SubjectiveClassifier.classes_" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="sklego.meta.SubjectiveClassifier.fit">
+<code class="descname">fit</code><span class="sig-paren">(</span><em>X</em>, <em>y</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/meta/subjective_classifier.html#SubjectiveClassifier.fit"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.meta.SubjectiveClassifier.fit" title="Permalink to this definition">¶</a></dt>
+<dd><p>Fits the inner estimator based on the data.</p>
+<p>Raises a <cite>ValueError</cite> if the <cite>y</cite> vector contains classes that are not specified in the prior, or if the prior is
+not a valid probability distribution (i.e. does not sum to 1).</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>X</strong> – array-like, shape=(n_columns, n_samples,) training data.</li>
+<li><strong>y</strong> – array-like, shape=(n_samples,) training data.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last">Returns an instance of self.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="method">
+<dt id="sklego.meta.SubjectiveClassifier.predict">
+<code class="descname">predict</code><span class="sig-paren">(</span><em>X</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/meta/subjective_classifier.html#SubjectiveClassifier.predict"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.meta.SubjectiveClassifier.predict" title="Permalink to this definition">¶</a></dt>
+<dd><p>Returns predicted class, based on the provided data.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>X</strong> – array-like, shape=(n_columns, n_samples,) training data.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body">array, shape=(n_samples, n_classes) the predicted data</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="method">
+<dt id="sklego.meta.SubjectiveClassifier.predict_proba">
+<code class="descname">predict_proba</code><span class="sig-paren">(</span><em>X</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/meta/subjective_classifier.html#SubjectiveClassifier.predict_proba"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.meta.SubjectiveClassifier.predict_proba" title="Permalink to this definition">¶</a></dt>
+<dd><p>Returns probability distribution of the class, based on the provided data.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>X</strong> – array-like, shape=(n_columns, n_samples,) training data.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body">array, shape=(n_samples, n_classes) the predicted data</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="class">
+<dt id="sklego.meta.Thresholder">
+<em class="property">class </em><code class="descclassname">sklego.meta.</code><code class="descname">Thresholder</code><span class="sig-paren">(</span><em>model</em>, <em>threshold: float</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/meta/thresholder.html#Thresholder"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.meta.Thresholder" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">sklearn.base.BaseEstimator</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">sklearn.base.ClassifierMixin</span></code></p>
+<p>Takes a two class estimator and moves the threshold. This way you might
+design the algorithm to only accept a certain class if the probability
+for it is larger than, say, 90% instead of 50%.</p>
+<dl class="method">
+<dt id="sklego.meta.Thresholder.fit">
+<code class="descname">fit</code><span class="sig-paren">(</span><em>X</em>, <em>y</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/meta/thresholder.html#Thresholder.fit"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.meta.Thresholder.fit" title="Permalink to this definition">¶</a></dt>
+<dd><p>Fit the data.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>X</strong> – array-like, shape=(n_columns, n_samples,) training data.</li>
+<li><strong>y</strong> – array-like, shape=(n_samples,) training data.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last">Returns an instance of self.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="method">
+<dt id="sklego.meta.Thresholder.predict">
+<code class="descname">predict</code><span class="sig-paren">(</span><em>X</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/meta/thresholder.html#Thresholder.predict"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.meta.Thresholder.predict" title="Permalink to this definition">¶</a></dt>
+<dd><p>Predict new data.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>X</strong> – array-like, shape=(n_columns, n_samples,) training data.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body">array, shape=(n_samples,) the predicted data</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="method">
+<dt id="sklego.meta.Thresholder.predict_proba">
+<code class="descname">predict_proba</code><span class="sig-paren">(</span><em>X</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/meta/thresholder.html#Thresholder.predict_proba"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.meta.Thresholder.predict_proba" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="sklego.meta.Thresholder.score">
+<code class="descname">score</code><span class="sig-paren">(</span><em>X</em>, <em>y</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/meta/thresholder.html#Thresholder.score"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.meta.Thresholder.score" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the mean accuracy on the given test data and labels.</p>
+<p>In multi-label classification, this is the subset accuracy
+which is a harsh metric since you require for each sample that
+each label set be correctly predicted.</p>
+<dl class="docutils">
+<dt>X <span class="classifier-delimiter">:</span> <span class="classifier">array-like of shape (n_samples, n_features)</span></dt>
+<dd>Test samples.</dd>
+<dt>y <span class="classifier-delimiter">:</span> <span class="classifier">array-like of shape (n_samples,) or (n_samples, n_outputs)</span></dt>
+<dd>True labels for X.</dd>
+<dt>sample_weight <span class="classifier-delimiter">:</span> <span class="classifier">array-like of shape (n_samples,), default=None</span></dt>
+<dd>Sample weights.</dd>
+</dl>
+<dl class="docutils">
+<dt>score <span class="classifier-delimiter">:</span> <span class="classifier">float</span></dt>
+<dd>Mean accuracy of self.predict(X) wrt. y.</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="class">
+<dt id="sklego.meta.OutlierClassifier">
+<em class="property">class </em><code class="descclassname">sklego.meta.</code><code class="descname">OutlierClassifier</code><span class="sig-paren">(</span><em>model</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/meta/outlier_classifier.html#OutlierClassifier"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.meta.OutlierClassifier" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">sklearn.base.BaseEstimator</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">sklearn.base.ClassifierMixin</span></code></p>
+<p>Morphs an estimator that performs outlier detection into a classifier.
+When an outlier is detected it will output 1 and 0 otherwise.
+This way you can use familiar metrics again and this allows you
+to consider outlier models as a fraud detector.</p>
+<dl class="method">
+<dt id="sklego.meta.OutlierClassifier.fit">
+<code class="descname">fit</code><span class="sig-paren">(</span><em>X</em>, <em>y</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/meta/outlier_classifier.html#OutlierClassifier.fit"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.meta.OutlierClassifier.fit" title="Permalink to this definition">¶</a></dt>
+<dd><p>Fit the data after adapting the same weight.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>X</strong> – array-like, shape=(n_columns, n_samples,) training data.</li>
+<li><strong>y</strong> – array-like, shape=(n_samples,) training data.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last">Returns an instance of self.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="method">
+<dt id="sklego.meta.OutlierClassifier.predict">
+<code class="descname">predict</code><span class="sig-paren">(</span><em>X</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/meta/outlier_classifier.html#OutlierClassifier.predict"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.meta.OutlierClassifier.predict" title="Permalink to this definition">¶</a></dt>
+<dd><p>Predict new data.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>X</strong> – array-like, shape=(n_columns, n_samples,) training data.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body">array, shape=(n_samples,) the predicted data</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+</dd></dl>
+
+<div class="toctree-wrapper compound">
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="metrics.html" class="btn btn-neutral float-right" title="Metrics" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="linear_model.html" class="btn btn-neutral float-left" title="Linear Model" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2019, Vincent, Matthijs and ManyOthers[tm]
+      
+        <span class="commit">
+          Revision <code>779a58d4</code>.
+        </span>
+      
+
+    </p>
+  </div>
+  Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> Read the Docs</span>
+      v: latest
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      <dl>
+        <dt>Versions</dt>
+        
+          <dd><a href="/en/latest/">latest</a></dd>
+        
+          <dd><a href="/en/stable/">stable</a></dd>
+        
+      </dl>
+      <dl>
+        <dt>Downloads</dt>
+        
+          <dd><a href="//scikit-lego.readthedocs.io/_/downloads/en/latest/htmlzip/">html</a></dd>
+        
+      </dl>
+      <dl>
+        <dt>On Read the Docs</dt>
+          <dd>
+            <a href="//readthedocs.org/projects/scikit-lego/?fromdocs=scikit-lego">Project Home</a>
+          </dd>
+          <dd>
+            <a href="//readthedocs.org/builds/scikit-lego/?fromdocs=scikit-lego">Builds</a>
+          </dd>
+      </dl>
+      <hr/>
+      Free document hosting provided by <a href="http://www.readthedocs.org">Read the Docs</a>.
+
+    </div>
+  </div>
+
+
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+ 
+<script>
+  (function (w,d,s,o,f,js,fjs) {
+  w[o] = w[o] || function () { (w[o].q = w[o].q || []).push(arguments) };
+  js = d.createElement(s), fjs = d.getElementsByTagName(s)[0];
+  js.id = o; js.src = f; js.async = 1; fjs.parentNode.insertBefore(js, fjs);
+  }(window, document, 'script', 'plausible', 'https://plausible.io/js/p.js'));
+
+  plausible('page')
+</script>
+
+
+</body>
+</html>

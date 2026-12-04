@@ -1,0 +1,1216 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Fairness &mdash; scikit-lego 0.3.0 documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <script type="text/javascript" src="_static/js/modernizr.min.js"></script>
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script type="text/javascript" src="_static/jquery.js"></script>
+        <script type="text/javascript" src="_static/underscore.js"></script>
+        <script type="text/javascript" src="_static/doctools.js"></script>
+        <script type="text/javascript" src="_static/language_data.js"></script>
+        <script type="text/javascript" src="https://assets.readthedocs.org/static/javascript/readthedocs-doc-embed.js"></script>
+        <script async="async" type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-AMS-MML_HTMLorMML"></script>
+        <script type="text/x-mathjax-config">MathJax.Hub.Config({"tex2jax": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true, "ignoreClass": "document", "processClass": "math|output_area"}})</script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/css/custom.css" type="text/css" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Cross Validation" href="timegapsplit.html" />
+    <link rel="prev" title="Meta Models" href="meta.html" /> 
+
+<!-- RTD Extra Head -->
+
+<!-- 
+Always link to the latest version, as canonical.
+http://docs.readthedocs.org/en/latest/canonical.html
+-->
+<link rel="canonical" href="https://scikit-lego.readthedocs.io/en/latest/fairness.html" />
+
+<link rel="stylesheet" href="https://assets.readthedocs.org/static/css/readthedocs-doc-embed.css" type="text/css" />
+
+<script type="text/javascript" src="_static/readthedocs-data.js"></script>
+
+<!-- Add page-specific data, which must exist in the page js, not global -->
+<script type="text/javascript">
+READTHEDOCS_DATA['page'] = "fairness"
+READTHEDOCS_DATA['source_suffix'] = ".ipynb"
+</script>
+
+<script type="text/javascript" src="https://assets.readthedocs.org/static/javascript/readthedocs-analytics.js"></script>
+
+<!-- end RTD <extrahead> -->
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="index.html" class="icon icon-home"> scikit-lego
+          
+
+          
+          </a>
+
+          
+            
+            
+            
+              <div class="version">
+                latest
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <p class="caption"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contribution.html">Contribution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mixture-methods.html">Mixture Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="naive-bayes.html">Naive Bayes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="meta.html">Meta Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="meta.html#Confusion-Balancer">Confusion Balancer</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Fairness</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#Measuring-fairness-for-Regression">Measuring fairness for Regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#Measuring-fairness-for-Classification">Measuring fairness for Classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#Data-preprocessing">Data preprocessing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#Information-Filter">Information Filter</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#How-it-Works">How it Works</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Experiment">Experiment</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#1.-Original-Situation">1. Original Situation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#2.-Drop-two-columns">2. Drop two columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#3.-Use-the-Information-Filter">3. Use the Information Filter</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#Model-constraints">Model constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#Demographic-Parity-Classifier">Demographic Parity Classifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#Equal-opportunity">Equal opportunity</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="timegapsplit.html">Cross Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preprocessing.html">Preprocessing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="debug_pipeline.html">Debug pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pandas_pipeline.html">Pandas pipelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/modules.html">API Reference</a></li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">scikit-lego</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html">Docs</a> &raquo;</li>
+        
+      <li>Fairness</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+            
+              <a href="https://github.com/koaning/scikit-lego/blob/master/doc/fairness.ipynb" class="fa fa-github"> Edit on GitHub</a>
+            
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  
+<style>
+/* CSS for nbsphinx extension */
+
+/* remove conflicting styling from Sphinx themes */
+div.nbinput,
+div.nbinput div.prompt,
+div.nbinput div.input_area,
+div.nbinput div[class*=highlight],
+div.nbinput div[class*=highlight] pre,
+div.nboutput,
+div.nbinput div.prompt,
+div.nbinput div.output_area,
+div.nboutput div[class*=highlight],
+div.nboutput div[class*=highlight] pre {
+    background: none;
+    border: none;
+    padding: 0 0;
+    margin: 0;
+    box-shadow: none;
+}
+
+/* avoid gaps between output lines */
+div.nboutput div[class*=highlight] pre {
+    line-height: normal;
+}
+
+/* input/output containers */
+div.nbinput,
+div.nboutput {
+    display: -webkit-flex;
+    display: flex;
+    align-items: flex-start;
+    margin: 0;
+    width: 100%;
+}
+@media (max-width: 540px) {
+    div.nbinput,
+    div.nboutput {
+        flex-direction: column;
+    }
+}
+
+/* input container */
+div.nbinput {
+    padding-top: 5px;
+}
+
+/* last container */
+div.nblast {
+    padding-bottom: 5px;
+}
+
+/* input prompt */
+div.nbinput div.prompt pre {
+    color: #307FC1;
+}
+
+/* output prompt */
+div.nboutput div.prompt pre {
+    color: #BF5B3D;
+}
+
+/* all prompts */
+div.nbinput div.prompt,
+div.nboutput div.prompt {
+    min-width: 5ex;
+    padding-top: 0.4em;
+    padding-right: 0.4em;
+    text-align: right;
+    flex: 0;
+}
+@media (max-width: 540px) {
+    div.nbinput div.prompt,
+    div.nboutput div.prompt {
+        text-align: left;
+        padding: 0.4em;
+    }
+    div.nboutput div.prompt.empty {
+        padding: 0;
+    }
+}
+
+/* disable scrollbars on prompts */
+div.nbinput div.prompt pre,
+div.nboutput div.prompt pre {
+    overflow: hidden;
+}
+
+/* input/output area */
+div.nbinput div.input_area,
+div.nboutput div.output_area {
+    padding: 0.4em;
+    -webkit-flex: 1;
+    flex: 1;
+    overflow: auto;
+}
+@media (max-width: 540px) {
+    div.nbinput div.input_area,
+    div.nboutput div.output_area {
+        width: 100%;
+    }
+}
+
+/* input area */
+div.nbinput div.input_area {
+    border: 1px solid #e0e0e0;
+    border-radius: 2px;
+    background: #f5f5f5;
+}
+
+/* override MathJax center alignment in output cells */
+div.nboutput div[class*=MathJax] {
+    text-align: left !important;
+}
+
+/* override sphinx.ext.imgmath center alignment in output cells */
+div.nboutput div.math p {
+    text-align: left;
+}
+
+/* standard error */
+div.nboutput div.output_area.stderr {
+    background: #fdd;
+}
+
+/* ANSI colors */
+.ansi-black-fg { color: #3E424D; }
+.ansi-black-bg { background-color: #3E424D; }
+.ansi-black-intense-fg { color: #282C36; }
+.ansi-black-intense-bg { background-color: #282C36; }
+.ansi-red-fg { color: #E75C58; }
+.ansi-red-bg { background-color: #E75C58; }
+.ansi-red-intense-fg { color: #B22B31; }
+.ansi-red-intense-bg { background-color: #B22B31; }
+.ansi-green-fg { color: #00A250; }
+.ansi-green-bg { background-color: #00A250; }
+.ansi-green-intense-fg { color: #007427; }
+.ansi-green-intense-bg { background-color: #007427; }
+.ansi-yellow-fg { color: #DDB62B; }
+.ansi-yellow-bg { background-color: #DDB62B; }
+.ansi-yellow-intense-fg { color: #B27D12; }
+.ansi-yellow-intense-bg { background-color: #B27D12; }
+.ansi-blue-fg { color: #208FFB; }
+.ansi-blue-bg { background-color: #208FFB; }
+.ansi-blue-intense-fg { color: #0065CA; }
+.ansi-blue-intense-bg { background-color: #0065CA; }
+.ansi-magenta-fg { color: #D160C4; }
+.ansi-magenta-bg { background-color: #D160C4; }
+.ansi-magenta-intense-fg { color: #A03196; }
+.ansi-magenta-intense-bg { background-color: #A03196; }
+.ansi-cyan-fg { color: #60C6C8; }
+.ansi-cyan-bg { background-color: #60C6C8; }
+.ansi-cyan-intense-fg { color: #258F8F; }
+.ansi-cyan-intense-bg { background-color: #258F8F; }
+.ansi-white-fg { color: #C5C1B4; }
+.ansi-white-bg { background-color: #C5C1B4; }
+.ansi-white-intense-fg { color: #A1A6B2; }
+.ansi-white-intense-bg { background-color: #A1A6B2; }
+
+.ansi-default-inverse-fg { color: #FFFFFF; }
+.ansi-default-inverse-bg { background-color: #000000; }
+
+.ansi-bold { font-weight: bold; }
+.ansi-underline { text-decoration: underline; }
+
+/* Some additional styling taken form the Jupyter notebook CSS */
+div.rendered_html table {
+  border: none;
+  border-collapse: collapse;
+  border-spacing: 0;
+  color: black;
+  font-size: 12px;
+  table-layout: fixed;
+}
+div.rendered_html thead {
+  border-bottom: 1px solid black;
+  vertical-align: bottom;
+}
+div.rendered_html tr,
+div.rendered_html th,
+div.rendered_html td {
+  text-align: right;
+  vertical-align: middle;
+  padding: 0.5em 0.5em;
+  line-height: normal;
+  white-space: normal;
+  max-width: none;
+  border: none;
+}
+div.rendered_html th {
+  font-weight: bold;
+}
+div.rendered_html tbody tr:nth-child(odd) {
+  background: #f5f5f5;
+}
+div.rendered_html tbody tr:hover {
+  background: rgba(66, 165, 245, 0.2);
+}
+
+/* CSS overrides for sphinx_rtd_theme */
+
+/* 24px margin */
+.nbinput.nblast,
+.nboutput.nblast {
+    margin-bottom: 19px;  /* padding has already 5px */
+}
+
+/* ... except between code cells! */
+.nblast + .nbinput {
+    margin-top: -19px;
+}
+
+.admonition > p:before {
+    margin-right: 4px;  /* make room for the exclamation icon */
+}
+
+/* Fix math alignment, see https://github.com/rtfd/sphinx_rtd_theme/pull/686 */
+.math {
+    text-align: unset;
+}
+</style>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre>
+<span></span>import numpy as np
+import pandas as pd
+import matplotlib.pylab as plt
+
+from sklearn.datasets import load_boston
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error
+
+from sklego.preprocessing import InformationFilter
+</pre></div>
+</div>
+</div>
+<div class="section" id="Fairness">
+<h1>Fairness<a class="headerlink" href="#Fairness" title="Permalink to this headline">¶</a></h1>
+<p>Scikit learn comes with the boston housing dataset. We can make a simple pipeline with it and make us a small model. We can even write the code to also make a plot that can convince us that we’re doing well.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre>
+<span></span>X, y = load_boston(return_X_y=True)
+
+pipe = Pipeline([
+    (&quot;scale&quot;, StandardScaler()),
+    (&quot;model&quot;, LinearRegression())
+])
+
+plt.scatter(pipe.fit(X, y).predict(X), y)
+plt.xlabel(&quot;predictions&quot;)
+plt.ylabel(&quot;actual&quot;)
+plt.title(&quot;plot that suggests it&#39;s not bad&quot;);
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="_images/fairness_2_0.png" src="_images/fairness_2_0.png" />
+</div>
+</div>
+<p>We could stop our research here if we think that our MSE is “good enough” but this would be dangerous. To find out why, we should look at the variables that are being used in our model.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre>
+<span></span>print(load_boston()[&#39;DESCR&#39;][:1200])
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+.. _boston_dataset:
+
+Boston house prices dataset
+---------------------------
+
+**Data Set Characteristics:**
+
+    :Number of Instances: 506
+
+    :Number of Attributes: 13 numeric/categorical predictive. Median Value (attribute 14) is usually the target.
+
+    :Attribute Information (in order):
+        - CRIM     per capita crime rate by town
+        - ZN       proportion of residential land zoned for lots over 25,000 sq.ft.
+        - INDUS    proportion of non-retail business acres per town
+        - CHAS     Charles River dummy variable (= 1 if tract bounds river; 0 otherwise)
+        - NOX      nitric oxides concentration (parts per 10 million)
+        - RM       average number of rooms per dwelling
+        - AGE      proportion of owner-occupied units built prior to 1940
+        - DIS      weighted distances to five Boston employment centres
+        - RAD      index of accessibility to radial highways
+        - TAX      full-value property-tax rate per $10,000
+        - PTRATIO  pupil-teacher ratio by town
+        - B        1000(Bk - 0.63)^2 where Bk is the proportion of blacks by town
+        - LSTAT    % lower status of the population
+        - MEDV     Median value of owner
+</pre></div></div>
+</div>
+<p>This dataset contains features like “lower status of population” and “the proportion of blacks by town”. This is bad. There’s a real possibility that our model will overfit on MSE and underfit on fairness when we want to apply it. Scikit-Lego has some support to deal with fairness issues like this one.</p>
+<p>Dealing with issues such as fairness in machine learning can in general be done in three ways:</p>
+<ul class="simple">
+<li>Data preprocessing</li>
+<li>Model contraints</li>
+<li>Prediction postprocessing.</li>
+</ul>
+<p>But before we can dive into methods for getting more fair predictions, we first need to define how to measure fairness</p>
+<div class="section" id="Measuring-fairness-for-Regression">
+<h2>Measuring fairness for Regression<a class="headerlink" href="#Measuring-fairness-for-Regression" title="Permalink to this headline">¶</a></h2>
+<p>Measuring fairness can be done in many ways but we’ll consider one definition: the output of the model is fair with regards to groups <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span> if prediction has a distribution independant if group <span class="math notranslate nohighlight">\(A\)</span> or <span class="math notranslate nohighlight">\(B\)</span>. In laymans terms: if group <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span> don’t get the same predictions: no bueno.</p>
+<p>Formally, this can be written as:</p>
+<div class="math notranslate nohighlight">
+\[fairness = \left\lvert \frac{1}{|Z_1|} \sum_{i \in Z_1} \hat{y}_{i} - \frac{1}{|Z_0|} \sum_{i \in Z_0} \hat{y}_{i} \right\rvert\]</div>
+<p>where <span class="math notranslate nohighlight">\(Z_1\)</span> is the subset of the population where our sensitive attribute is true, and <span class="math notranslate nohighlight">\(Z_0\)</span> the subset of the population where the sensitive attribute is false</p>
+<p>To estimate this we’ll use bootstrap sampling to measure the models bias.</p>
+</div>
+<div class="section" id="Measuring-fairness-for-Classification">
+<h2>Measuring fairness for Classification<a class="headerlink" href="#Measuring-fairness-for-Classification" title="Permalink to this headline">¶</a></h2>
+<p>A common method for measuring fairness is <strong>demographic parity</strong>, for example through the p-percent metric. The idea behind it is that it requires that a decision — such as accepting or denying a loan application — be independent of the protected attribute. In other words, we expect the <strong>positive</strong> rate in both groups to be the same. In the case of a binary decision <span class="math notranslate nohighlight">\(\hat{y}\)</span> and a binary protected attribute <span class="math notranslate nohighlight">\(z\)</span>, this constraint can be formalized by asking that</p>
+<div class="math notranslate nohighlight">
+\[P(\hat{y}=1 | z=0)=P(\hat{y}=1 | z=1)\]</div>
+<p>You can turn this into a metric by calculating how far off this exact equality your decision process is. This metric is called the p% score</p>
+<div class="math notranslate nohighlight">
+\[\text{p% score} = \min \left(\frac{P(\hat{y}=1 | z=1)}{P(\hat{y}=1 | z=0)}, \frac{P(\hat{y}=1 | z=0)}{P(\hat{y}=1 | z=1)}\right)\]</div>
+<p>In other words, membership in a protected class should have no correlation with the decision.</p>
+<p>In <code class="docutils literal notranslate"><span class="pre">sklego</span></code> this metric is implemented in <code class="docutils literal notranslate"><span class="pre">sklego.metrics.p_percent_score</span></code> and it works as follows:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre>
+<span></span>from sklego.metrics import p_percent_score
+from sklearn.linear_model import LogisticRegression
+
+sensitive_classification_dataset = pd.DataFrame({
+    &quot;x1&quot;: [1, 0, 1, 0, 1, 0, 1, 1],
+    &quot;x2&quot;: [0, 0, 0, 0, 0, 1, 1, 1],
+    &quot;y&quot;: [1, 1, 1, 0, 1, 0, 0, 0]}
+)
+
+X, y = sensitive_classification_dataset.drop(columns=&#39;y&#39;), sensitive_classification_dataset[&#39;y&#39;]
+mod_unfair = LogisticRegression(solver=&#39;lbfgs&#39;).fit(X, y)
+
+print(&#39;p_percent_score:&#39;, p_percent_score(sensitive_column=&quot;x2&quot;)(mod_unfair, X))
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+p_percent_score: 0
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+/Users/vincent/Development/scikit-lego/sklego/metrics.py:77: RuntimeWarning: No samples with y_hat == 1 for x2 == 1, returning 0
+  RuntimeWarning,
+</pre></div></div>
+</div>
+<p>Of course, no metric is perfect. If we for example use this in a loan approval situation, the demographic parity only looks at loans given, and not at the rate at which loans are paid back. That might result in a lower percentage of qualified people who are given loans in one population than in another. Another way of measuring fairness could be therefore to measure <strong>equal opportunity</strong> instead. This constraint would boil down to:</p>
+<div class="math notranslate nohighlight">
+\[P(\hat{y}=1 | z=0, y=1)=P(\hat{y}=1 | z=1, y=1)\]</div>
+<p>and be turned into a metric in the same way as above:</p>
+<div class="math notranslate nohighlight">
+\[\text{equality of opportunity} = \min \left(\frac{P(\hat{y}=1 | z=1, y=1)}{P(\hat{y}=1 | z=0, y=1)}, \frac{P(\hat{y}=1 | z=0, y=1)}{P(\hat{y}=1 | z=1, y=1)}\right)\]</div>
+<p>We can see in the example below that the equal opportunity score does not differ for the models as long as the records where <code class="docutils literal notranslate"><span class="pre">y_true</span> <span class="pre">=</span> <span class="pre">1</span></code> are predicted correctly.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre>
+<span></span>from sklego.metrics import equal_opportunity_score
+from sklearn.linear_model import LogisticRegression
+import types
+
+sensitive_classification_dataset = pd.DataFrame({
+    &quot;x1&quot;: [1, 0, 1, 0, 1, 0, 1, 1],
+    &quot;x2&quot;: [0, 0, 0, 0, 0, 1, 1, 1],
+    &quot;y&quot;: [1, 1, 1, 0, 1, 0, 0, 1]}
+)
+
+X, y = sensitive_classification_dataset.drop(columns=&#39;y&#39;), sensitive_classification_dataset[&#39;y&#39;]
+
+mod_1 = types.SimpleNamespace()
+
+mod_1.predict = lambda X: np.array([1, 0, 1, 0, 1, 0, 1, 1])
+print(&#39;equal_opportunity_score:&#39;, equal_opportunity_score(sensitive_column=&quot;x2&quot;)(mod_1, X, y))
+
+mod_1.predict = lambda X: np.array([1, 0, 1, 0, 1, 0, 0, 1])
+print(&#39;equal_opportunity_score:&#39;, equal_opportunity_score(sensitive_column=&quot;x2&quot;)(mod_1, X, y))
+
+mod_1.predict = lambda X: np.array([1, 0, 1, 0, 1, 0, 0, 0])
+
+print(&#39;equal_opportunity_score:&#39;, equal_opportunity_score(sensitive_column=&quot;x2&quot;)(mod_1, X, y))
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+equal_opportunity_score: 0.75
+equal_opportunity_score: 0.75
+equal_opportunity_score: 0.0
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+/Users/vincent/Development/scikit-lego/sklego/metrics.py:151: RuntimeWarning: divide by zero encountered in double_scalars
+  score = np.minimum(p_y1_z1 / p_y1_z0, p_y1_z0 / p_y1_z1)
+</pre></div></div>
+</div>
+</div>
+<div class="section" id="Data-preprocessing">
+<h2>Data preprocessing<a class="headerlink" href="#Data-preprocessing" title="Permalink to this headline">¶</a></h2>
+<p>When doing data preprocessing we’re trying to remove any bias caused by the sensitive variable from the input dataset. By doing this, we remain flexible in our choice of models.</p>
+<div class="section" id="Information-Filter">
+<h3>Information Filter<a class="headerlink" href="#Information-Filter" title="Permalink to this headline">¶</a></h3>
+<p>This is a great opportunity to use the <code class="docutils literal notranslate"><span class="pre">InformationFilter</span></code> which can filter the information of these two sensitive columns away as a transformation step. It does this by projecting all vectors away such that the remaining dataset is orthogonal to the sensitive columns.</p>
+<div class="section" id="How-it-Works">
+<h4>How it Works<a class="headerlink" href="#How-it-Works" title="Permalink to this headline">¶</a></h4>
+<p>The <code class="docutils literal notranslate"><span class="pre">InformationFilter</span></code> uses a variant of the <a class="reference external" href="https://en.wikipedia.org/wiki/Gram%E2%80%93Schmidt_process">gram smidt process</a> to filter information out of the dataset. We can make it visual in two dimensions;</p>
+<p><img alt="proj«img" src="_images/projections.png" /></p>
+<p>To explain what occurs in higher dimensions we need to resort to maths. Take a training matrix <span class="math notranslate nohighlight">\(X\)</span> that contains columns <span class="math notranslate nohighlight">\(x_1, ..., x_k\)</span>. If we assume columns <span class="math notranslate nohighlight">\(x_1\)</span> and <span class="math notranslate nohighlight">\(x_2\)</span> to be the sensitive columns then the information filter will filter out information using this approach;</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{split}
+v_1 &amp; = x_1 \\
+v_2 &amp; = x_2 - \frac{x_2 v_1}{v_1 v_1}\\
+v_3 &amp; = x_3 - \frac{x_3 v_1}{v_1 v_1} - \frac{x_3 v_2}{v_2 v_2}\\
+... \\
+v_k &amp; = x_k - \frac{x_k v_1}{v_1 v_1} - \frac{x_k' v_2}{v_2 v_2}
+\end{split}\end{split}\]</div>
+<p>Concatenating our vectors (but removing the sensitive ones) gives us a new training matrix <span class="math notranslate nohighlight">\(X_{\text{more fair}} = [v_3, ..., v_k]\)</span>.</p>
+</div>
+<div class="section" id="Experiment">
+<h4>Experiment<a class="headerlink" href="#Experiment" title="Permalink to this headline">¶</a></h4>
+<p>We will demonstrate the effect of applying this by benchmarking three things:</p>
+<ol class="arabic simple">
+<li>Keep <span class="math notranslate nohighlight">\(X\)</span> as is.</li>
+<li>Drop the two columns that are sensitive.</li>
+<li>Use the information filter</li>
+</ol>
+<p>We’ll use the regression metric defined above to show the differences in fairness</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre>
+<span></span>X, y = load_boston(return_X_y=True)
+df = pd.DataFrame(X, columns=[&#39;crim&#39;,&#39;zn&#39;,&#39;indus&#39;,&#39;chas&#39;,&#39;nox&#39;,
+                              &#39;rm&#39;,&#39;age&#39;,&#39;dis&#39;,&#39;rad&#39;,&#39;tax&#39;,&#39;ptratio&#39;,
+                              &#39;b&#39;,&#39;lstat&#39;])
+X_drop = df.drop(columns=[&quot;lstat&quot;, &quot;b&quot;])
+X_fair = InformationFilter([&quot;lstat&quot;, &quot;b&quot;]).fit_transform(df)
+X_fair = pd.DataFrame(X_fair,
+                      columns=[n for n in df.columns if n not in [&#39;b&#39;, &#39;lstat&#39;]])
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre>
+<span></span>def simple_mod():
+    return Pipeline([(&quot;scale&quot;, StandardScaler()), (&quot;mod&quot;, LinearRegression())])
+
+base_mod = simple_mod().fit(X, y)
+drop_mod = simple_mod().fit(X_drop, y)
+fair_mod = simple_mod().fit(X_fair, y)
+
+base_pred = base_mod.predict(X)
+drop_pred = drop_mod.predict(X_drop)
+fair_pred = fair_mod.predict(X_fair)
+</pre></div>
+</div>
+</div>
+<p>We can see that the coefficients of the three models are indeed different.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre>
+<span></span>pd.DataFrame([base_mod.steps[1][1].coef_, drop_mod.steps[1][1].coef_, fair_mod.steps[1][1].coef_], columns=df.columns)
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="output_area rendered_html docutils container">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>crim</th>
+      <th>zn</th>
+      <th>indus</th>
+      <th>chas</th>
+      <th>nox</th>
+      <th>rm</th>
+      <th>age</th>
+      <th>dis</th>
+      <th>rad</th>
+      <th>tax</th>
+      <th>ptratio</th>
+      <th>b</th>
+      <th>lstat</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>-0.928146</td>
+      <td>1.081569</td>
+      <td>0.140900</td>
+      <td>0.681740</td>
+      <td>-2.056718</td>
+      <td>2.674230</td>
+      <td>0.019466</td>
+      <td>-3.104044</td>
+      <td>2.662218</td>
+      <td>-2.076782</td>
+      <td>-2.060607</td>
+      <td>0.849268</td>
+      <td>-3.743627</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>-1.581396</td>
+      <td>0.911004</td>
+      <td>-0.290074</td>
+      <td>0.884936</td>
+      <td>-2.567870</td>
+      <td>4.264702</td>
+      <td>-1.270735</td>
+      <td>-3.331836</td>
+      <td>2.215737</td>
+      <td>-2.056246</td>
+      <td>-2.154600</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>-0.763568</td>
+      <td>1.028051</td>
+      <td>0.061393</td>
+      <td>0.697504</td>
+      <td>-1.605464</td>
+      <td>6.846774</td>
+      <td>-0.057920</td>
+      <td>-2.537602</td>
+      <td>1.935058</td>
+      <td>-1.779825</td>
+      <td>-2.793069</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+  </tbody>
+</table>
+</div></div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre>
+<span></span># we&#39;re using lstat to select the group to keep things simple
+selector = df[&quot;lstat&quot;] &gt; np.quantile(df[&quot;lstat&quot;], 0.5)
+
+def bootstrap_means(preds, selector, n=2500, k=25):
+    grp1 = np.random.choice(preds[selector], (n, k)).mean(axis=1)
+    grp2 = np.random.choice(preds[~selector], (n, k)).mean(axis=1)
+    return grp1 - grp2
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="section" id="1.-Original-Situation">
+<h3>1. Original Situation<a class="headerlink" href="#1.-Original-Situation" title="Permalink to this headline">¶</a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre>
+<span></span>plt.figure(figsize=(10, 5))
+plt.subplot(121)
+plt.scatter(base_pred, y)
+plt.title(f&quot;MSE: {mean_squared_error(y, base_pred)}&quot;)
+plt.subplot(122)
+plt.hist(bootstrap_means(base_pred, selector), bins=30, density=True, alpha=0.8)
+plt.title(f&quot;Fairness Proxy&quot;);
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="_images/fairness_16_0.png" src="_images/fairness_16_0.png" />
+</div>
+</div>
+</div>
+<div class="section" id="2.-Drop-two-columns">
+<h3>2. Drop two columns<a class="headerlink" href="#2.-Drop-two-columns" title="Permalink to this headline">¶</a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre>
+<span></span>plt.figure(figsize=(10, 5))
+plt.subplot(121)
+plt.scatter(drop_pred, y)
+plt.title(f&quot;MSE: {mean_squared_error(y, drop_pred)}&quot;)
+plt.subplot(122)
+plt.hist(bootstrap_means(base_pred, selector), bins=30, density=True, alpha=0.8)
+plt.hist(bootstrap_means(drop_pred, selector), bins=30, density=True, alpha=0.8)
+plt.title(f&quot;Fairness Proxy&quot;);
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="_images/fairness_18_0.png" src="_images/fairness_18_0.png" />
+</div>
+</div>
+</div>
+<div class="section" id="3.-Use-the-Information-Filter">
+<h3>3. Use the Information Filter<a class="headerlink" href="#3.-Use-the-Information-Filter" title="Permalink to this headline">¶</a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre>
+<span></span>plt.figure(figsize=(10, 5))
+plt.subplot(121)
+plt.scatter(fair_pred, y)
+plt.title(f&quot;MSE: {mean_squared_error(y, fair_pred)}&quot;)
+plt.subplot(122)
+plt.hist(bootstrap_means(base_pred, selector), bins=30, density=True, alpha=0.8)
+plt.hist(bootstrap_means(fair_pred, selector), bins=30, density=True, alpha=0.8)
+plt.title(f&quot;Fairness Proxy&quot;);
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="_images/fairness_20_0.png" src="_images/fairness_20_0.png" />
+</div>
+</div>
+<p>There definitely is a balance between fairness and model accuracy. Which model you’ll use depends on the world you want to create by applying your model.</p>
+<p>Note that you can combine models here to make an ensemble too. You can also use the difference between the 1st and last model as a proxy for bias.</p>
+</div>
+</div>
+<div class="section" id="Model-constraints">
+<h2>Model constraints<a class="headerlink" href="#Model-constraints" title="Permalink to this headline">¶</a></h2>
+<p>Another way we could tackle this fairness problem would be to explicitly take fairness into account when optimizing the parameters of our model. This is implemented in the <code class="docutils literal notranslate"><span class="pre">DemographicParityClassifier</span></code> as well as the <code class="docutils literal notranslate"><span class="pre">EqualOpportunityClassifier</span></code>.</p>
+<p>Both these models are built as an extension of basic logistic regression. Where logistic regression optimizes the following problem:</p>
+<div class="math notranslate nohighlight">
+\[\begin{array}{cl}
+{\operatorname{minimize}} &amp; -\sum_{i=1}^{N} \log p\left(y_{i} | \mathbf{x}_{i},\boldsymbol{\theta}\right)
+\end{array}\]</div>
+<p>We would like to instead optimize this:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{cl}{\operatorname{minimize}} &amp; -\sum_{i=1}^{N} \log p\left(y_{i} | \mathbf{x}_{i},
+        \boldsymbol{\theta}\right)\\
+{\text { subject to }} &amp; \text{fairness} \geq \mathbf{c}\end{array}\end{split}\]</div>
+</div>
+<div class="section" id="Demographic-Parity-Classifier">
+<h2>Demographic Parity Classifier<a class="headerlink" href="#Demographic-Parity-Classifier" title="Permalink to this headline">¶</a></h2>
+<p>The p% score discussed above is a nice metric but unfortunately it is rather hard to directly implement in the formulation into our model as it is a non-convex function making it difficult to optimize directly. Also, as the p% rule only depends on which side of the decision boundary an observation lies, it is invariant in small changes in the decision boundary. This causes large saddle points in the objective making optimization even more difficult</p>
+<p>Instead of optimizing for the p% directly, we approximate it by taking the covariance between the users’ sensitive attributes, <span class="math notranslate nohighlight">\(z\)</span>m, and the decision boundary. This results in the following formulation of our <code class="docutils literal notranslate"><span class="pre">DemographicParityClassifier</span></code>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{cl}{\operatorname{minimize}} &amp; -\sum_{i=1}^{N} \log p\left(y_{i} | \mathbf{x}_{i},
+        \boldsymbol{\theta}\right)\\
+{\text { subject to }} &amp; {\frac{1}{N} \sum_{i=1}^{N}\left(\mathbf{z}_{i}-\overline{\mathbf{z}}\right) d_
+        \boldsymbol{\theta}\left(\mathbf{x}_{i}\right) \leq \mathbf{c}} \\
+        {} &amp; {\frac{1}{N} \sum_{i=1}^{N}\left(\mathbf{z}_{i}-\overline{\mathbf{z}}\right)
+        d_{\boldsymbol{\theta}}\left(\mathbf{x}_{i}\right) \geq-\mathbf{c}}\end{array}\end{split}\]</div>
+<p>Let’s see what the effect of this is. As this is a Classifier and not a Regressor, we transform the target to a binary variable indicating whether it is above or below the median. Our p% metric also assumes a binary indicator for sensitive columns so we do the same for our <code class="docutils literal notranslate"><span class="pre">lstat</span></code> column.</p>
+<p>Fitting the model is as easy as fitting a normal sklearn model. We just need to supply the columns that should be treated as sensitive to the model, as well as the maximum covariance we want to have.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre>
+<span></span>from sklego.linear_model import DemographicParityClassifier
+from sklearn.linear_model import LogisticRegression
+from sklego.metrics import p_percent_score
+
+from sklearn.metrics import accuracy_score, make_scorer
+from sklearn.model_selection import GridSearchCV
+
+df_clf = df.assign(lstat=lambda d: d[&#39;lstat&#39;] &gt; np.median(d[&#39;lstat&#39;]))
+y_clf = y &gt; np.median(y)
+
+normal_classifier = LogisticRegression(solver=&#39;lbfgs&#39;)
+normal_classifier.fit(df_clf, y_clf)
+fair_classifier = DemographicParityClassifier(sensitive_cols=&quot;lstat&quot;, covariance_threshold=0.5)
+fair_classifier.fit(df_clf, y_clf);
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+/Users/vincent/Development/scikit-lego/venv/lib/python3.6/site-packages/sklearn/linear_model/logistic.py:947: ConvergenceWarning: lbfgs failed to converge. Increase the number of iterations.
+  &#34;of iterations.&#34;, ConvergenceWarning)
+</pre></div></div>
+</div>
+<p>Comparing the two models on their p% scores also shows that the fair classifier has a much higher fairness score at a slight cost in accuracy.</p>
+<p>We’ll compare these two models by doing a gridsearch on the effect of the <code class="docutils literal notranslate"><span class="pre">covariance_threshold</span></code>.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre>
+<span></span>import warnings
+
+fair_classifier = GridSearchCV(estimator=DemographicParityClassifier(sensitive_cols=&quot;lstat&quot;,
+                                                        covariance_threshold=0.5),
+                               param_grid={&quot;estimator__covariance_threshold&quot;:
+                                           np.linspace(0.01, 1.00, 20)},
+                               cv=5,
+                               refit=&quot;accuracy_score&quot;,
+                               return_train_score=True,
+                               scoring={&quot;p_percent_score&quot;: p_percent_score(&#39;lstat&#39;),
+                                        &quot;accuracy_score&quot;: make_scorer(accuracy_score)})
+
+with warnings.catch_warnings():
+    warnings.simplefilter(&quot;ignore&quot;)
+    fair_classifier.fit(df_clf, y_clf);
+
+    pltr = (pd.DataFrame(fair_classifier.cv_results_)
+            .set_index(&quot;param_estimator__covariance_threshold&quot;))
+
+    p_score = p_percent_score(&#39;lstat&#39;)(normal_classifier, df_clf, y_clf)
+    acc_score = accuracy_score(normal_classifier.predict(df_clf), y_clf)
+</pre></div>
+</div>
+</div>
+<p>The results of the grid search are shown below. Note that the logistic regression results are of the train set, not the test set. We can see that the increase in fairness comes at the cost of accuracy but this might literally be a fair tradeoff.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre>
+<span></span>plt.figure(figsize=(12, 3))
+plt.subplot(121)
+plt.plot(np.array(pltr.index), pltr[&#39;mean_test_p_percent_score&#39;], label=&#39;fairclassifier&#39;)
+plt.plot(np.linspace(0, 1, 2), [p_score for _ in range(2)], label=&#39;logistic-regression&#39;)
+plt.xlabel(&quot;covariance threshold&quot;)
+plt.legend()
+plt.title(&quot;p% score&quot;)
+plt.subplot(122)
+plt.plot(np.array(pltr.index), pltr[&#39;mean_test_accuracy_score&#39;], label=&#39;fairclassifier&#39;)
+plt.plot(np.linspace(0, 1, 2), [acc_score for _ in range(2)], label=&#39;logistic-regression&#39;)
+plt.xlabel(&quot;covariance threshold&quot;)
+plt.legend()
+plt.title(&quot;accuracy&quot;);
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="_images/fairness_28_0.png" src="_images/fairness_28_0.png" />
+</div>
+</div>
+</div>
+<div class="section" id="Equal-opportunity">
+<h2>Equal opportunity<a class="headerlink" href="#Equal-opportunity" title="Permalink to this headline">¶</a></h2>
+<p>In the same spirit as the <code class="docutils literal notranslate"><span class="pre">DemographicParityClassifier</span></code> discussed above, there is also an <code class="docutils literal notranslate"><span class="pre">EqualOpportunityClassifier</span></code> which optimizes</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{cl}{\operatorname{minimize}} &amp; -\sum_{i=1}^{N} \log p\left(y_{i} | \mathbf{x}_{i},
+        \boldsymbol{\theta}\right) \\
+        {\text { subject to }} &amp; {\frac{1}{POS} \sum_{i=1}^{POS}\left(\mathbf{z}_{i}-\overline{\mathbf{z}}\right) d
+        \boldsymbol{\theta}\left(\mathbf{x}_{i}\right) \leq \mathbf{c}} \\
+        {} &amp; {\frac{1}{POS} \sum_{i=1}^{POS}\left(\mathbf{z}_{i}-\overline{\mathbf{z}}\right)
+        d_{\boldsymbol{\theta}}\left(\mathbf{x}_{i}\right) \geq-\mathbf{c}}\end{array}\end{split}\]</div>
+<p>where POS is the subset of the population where <code class="docutils literal notranslate"><span class="pre">y_true</span> <span class="pre">=</span> <span class="pre">positive_target</span></code></p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre>
+<span></span>import warnings
+from sklego.linear_model import EqualOpportunityClassifier
+
+fair_classifier = GridSearchCV(
+    estimator=EqualOpportunityClassifier(
+        sensitive_cols=&quot;lstat&quot;,
+        covariance_threshold=0.5,
+        positive_target=True,
+    ),
+    param_grid={&quot;estimator__covariance_threshold&quot;: np.linspace(0.001, 1.00, 20)},
+    cv=5,
+    n_jobs=-1,
+    refit=&quot;accuracy_score&quot;,
+    return_train_score=True,
+    scoring={&quot;p_percent_score&quot;: p_percent_score(&#39;lstat&#39;),
+            &quot;equal_opportunity_score&quot;: equal_opportunity_score(&#39;lstat&#39;),
+            &quot;accuracy_score&quot;: make_scorer(accuracy_score)}
+)
+
+with warnings.catch_warnings():
+    warnings.simplefilter(&quot;ignore&quot;)
+    fair_classifier.fit(df_clf, y_clf);
+
+    pltr = (pd.DataFrame(fair_classifier.cv_results_)
+            .set_index(&quot;param_estimator__covariance_threshold&quot;))
+
+    p_score = p_percent_score(&#39;lstat&#39;)(normal_classifier, df_clf, y_clf)
+    acc_score = accuracy_score(normal_classifier.predict(df_clf), y_clf)
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre>
+<span></span>plt.figure(figsize=(12, 3))
+plt.subplot(121)
+plt.plot(np.array(pltr.index), pltr[&#39;mean_test_equal_opportunity_score&#39;], label=&#39;fairclassifier&#39;)
+plt.plot(np.linspace(0, 1, 2), [p_score for _ in range(2)], label=&#39;logistic-regression&#39;)
+plt.xlabel(&quot;covariance threshold&quot;)
+plt.legend()
+plt.title(&quot;equal opportunity score&quot;)
+plt.subplot(122)
+plt.plot(np.array(pltr.index), pltr[&#39;mean_test_accuracy_score&#39;], label=&#39;fairclassifier&#39;)
+plt.plot(np.linspace(0, 1, 2), [acc_score for _ in range(2)], label=&#39;logistic-regression&#39;)
+plt.xlabel(&quot;covariance threshold&quot;)
+plt.legend()
+plt.title(&quot;accuracy&quot;);
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="_images/fairness_31_0.png" src="_images/fairness_31_0.png" />
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre>
+<span></span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="timegapsplit.html" class="btn btn-neutral float-right" title="Cross Validation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="meta.html" class="btn btn-neutral float-left" title="Meta Models" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2019, Vincent, Matthijs and ManyOthers[tm]
+      
+        <span class="commit">
+          Revision <code>89cb83d6</code>.
+        </span>
+      
+
+    </p>
+  </div>
+  Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> Read the Docs</span>
+      v: latest
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      <dl>
+        <dt>Versions</dt>
+        
+          <dd><a href="/en/latest/">latest</a></dd>
+        
+          <dd><a href="/en/stable/">stable</a></dd>
+        
+      </dl>
+      <dl>
+        <dt>Downloads</dt>
+        
+          <dd><a href="//readthedocs.org/projects/scikit-lego/downloads/htmlzip/latest/">html</a></dd>
+        
+      </dl>
+      <dl>
+        <dt>On Read the Docs</dt>
+          <dd>
+            <a href="//readthedocs.org/projects/scikit-lego/?fromdocs=scikit-lego">Project Home</a>
+          </dd>
+          <dd>
+            <a href="//readthedocs.org/builds/scikit-lego/?fromdocs=scikit-lego">Builds</a>
+          </dd>
+      </dl>
+      <hr/>
+      Free document hosting provided by <a href="http://www.readthedocs.org">Read the Docs</a>.
+
+    </div>
+  </div>
+
+
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+ 
+<script>
+  (function (w,d,s,o,f,js,fjs) {
+  w[o] = w[o] || function () { (w[o].q = w[o].q || []).push(arguments) };
+  js = d.createElement(s), fjs = d.getElementsByTagName(s)[0];
+  js.id = o; js.src = f; js.async = 1; fjs.parentNode.insertBefore(js, fjs);
+  }(window, document, 'script', 'plausible', 'https://plausible.io/js/p.js'));
+
+  plausible('page')
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,455 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Model Selection &mdash; scikit-lego 0.5.2 documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <script type="text/javascript" src="../_static/js/modernizr.min.js"></script>
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+        <script type="text/javascript" src="../_static/jquery.js"></script>
+        <script type="text/javascript" src="../_static/underscore.js"></script>
+        <script type="text/javascript" src="../_static/doctools.js"></script>
+        <script type="text/javascript" src="../_static/language_data.js"></script>
+        <script async="async" type="text/javascript" src="https://assets.readthedocs.org/static/javascript/readthedocs-doc-embed.js"></script>
+        <script async="async" type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-AMS-MML_HTMLorMML"></script>
+        <script type="text/x-mathjax-config">MathJax.Hub.Config({"tex2jax": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true, "ignoreClass": "document", "processClass": "math|output_area"}})</script>
+    
+    <script type="text/javascript" src="../_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/css/custom.css" type="text/css" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Naive Bayes" href="naive_bayes.html" />
+    <link rel="prev" title="Mixture" href="mixture.html" /> 
+
+<!-- RTD Extra Head -->
+
+<!-- 
+Always link to the latest version, as canonical.
+http://docs.readthedocs.org/en/latest/canonical.html
+-->
+<link rel="canonical" href="https://scikit-lego.readthedocs.io/en/latest/api/model_selection.html" />
+
+<link rel="stylesheet" href="https://assets.readthedocs.org/static/css/readthedocs-doc-embed.css" type="text/css" />
+
+<script type="text/javascript" src="../_static/readthedocs-data.js"></script>
+
+<!-- Add page-specific data, which must exist in the page js, not global -->
+<script type="text/javascript">
+READTHEDOCS_DATA['page'] = "api/model_selection"
+READTHEDOCS_DATA['source_suffix'] = ".rst"
+</script>
+
+<script type="text/javascript" src="https://assets.readthedocs.org/static/javascript/readthedocs-analytics.js" async="async"></script>
+
+<!-- end RTD <extrahead> -->
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="../index.html" class="icon icon-home"> scikit-lego
+          
+
+          
+          </a>
+
+          
+            
+            
+            
+              <div class="version">
+                latest
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <p class="caption"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contribution.html">Contribution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets.html">Datasets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../linear-models.html">Linear Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mixture-methods.html">Mixture Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../naive-bayes.html">Naive Bayes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../meta.html">Meta Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../fairness.html">Fairness</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../outliers.html">Outliers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../timegapsplit.html">Cross Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../preprocessing.html">Preprocessing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../debug_pipeline.html">Debug pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pandas_pipeline.html">Pandas pipelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributors.html">Hall of Fame</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rstudio.html">Lego in Rstudio</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">API Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="base.html">Base</a></li>
+<li class="toctree-l2"><a class="reference internal" href="common.html">Common</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datasets.html">Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="decomposition.html">Decomposition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dummy.html">Dummy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linear_model.html">Linear Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="meta.html">Meta</a></li>
+<li class="toctree-l2"><a class="reference internal" href="metrics.html">Metrics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mixture.html">Mixture</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Model Selection</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="naive_bayes.html">Naive Bayes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pandas_utils.html">Pandas Utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pipeline.html">Pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="preprocessing.html">Preprocessing</a></li>
+</ul>
+</li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">scikit-lego</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="modules.html">API Reference</a> &raquo;</li>
+        
+      <li>Model Selection</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+            
+              <a href="https://github.com/koaning/scikit-lego/blob/master/doc/api/model_selection.rst" class="fa fa-github"> Edit on GitHub</a>
+            
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  
+<style>
+/* CSS overrides for sphinx_rtd_theme */
+
+/* 24px margin */
+.nbinput.nblast,
+.nboutput.nblast {
+    margin-bottom: 19px;  /* padding has already 5px */
+}
+
+/* ... except between code cells! */
+.nblast + .nbinput {
+    margin-top: -19px;
+}
+
+.admonition > p:before {
+    margin-right: 4px;  /* make room for the exclamation icon */
+}
+
+/* Fix math alignment, see https://github.com/rtfd/sphinx_rtd_theme/pull/686 */
+.math {
+    text-align: unset;
+}
+</style>
+<div class="section" id="module-sklego.model_selection">
+<span id="model-selection"></span><h1>Model Selection<a class="headerlink" href="#module-sklego.model_selection" title="Permalink to this headline">¶</a></h1>
+<dl class="class">
+<dt id="sklego.model_selection.KlusterFoldValidation">
+<em class="property">class </em><code class="descclassname">sklego.model_selection.</code><code class="descname">KlusterFoldValidation</code><span class="sig-paren">(</span><em>cluster_method=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/model_selection.html#KlusterFoldValidation"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.model_selection.KlusterFoldValidation" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>KlusterFold cross validator</p>
+<ul class="simple">
+<li>Create folds based on provided cluster method</li>
+</ul>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>cluster_method</strong> – Clustering method with fit_predict attribute</td>
+</tr>
+</tbody>
+</table>
+<dl class="method">
+<dt id="sklego.model_selection.KlusterFoldValidation.split">
+<code class="descname">split</code><span class="sig-paren">(</span><em>X</em>, <em>y=None</em>, <em>groups=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/model_selection.html#KlusterFoldValidation.split"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.model_selection.KlusterFoldValidation.split" title="Permalink to this definition">¶</a></dt>
+<dd><p>Generator to iterate over the indices</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>X</strong> – Array to split on</li>
+<li><strong>y</strong> – Always ignored, exists for compatibility</li>
+<li><strong>groups</strong> – Always ignored, exists for compatibility</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="class">
+<dt id="sklego.model_selection.TimeGapSplit">
+<em class="property">class </em><code class="descclassname">sklego.model_selection.</code><code class="descname">TimeGapSplit</code><span class="sig-paren">(</span><em>date_serie</em>, <em>valid_duration</em>, <em>train_duration=None</em>, <em>gap_duration=datetime.timedelta(0)</em>, <em>n_splits=None</em>, <em>window='rolling'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/model_selection.html#TimeGapSplit"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.model_selection.TimeGapSplit" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Provides train/test indices to split time series data samples.
+This cross-validation object is a variation of TimeSeriesSplit with the following differences:
+- The splits are made based on datetime duration, instead of number of rows.
+- The user specifies the validation durations and either training_duration or n_splits
+- The user can specify a ‘gap’ duration that is added</p>
+<blockquote>
+<div>after the training split and before the validation split</div></blockquote>
+<p>The 3 duration parameters can be used to really replicate how the model
+is going to be used in production in batch learning.
+Each validation fold doesn’t overlap. The entire ‘window’ moves by 1 valid_duration until there is not enough data.
+If this would lead to more splits then specified with n_splits, the ‘window’ moves by
+the validation_duration times the fraction of possible splits and requested splits</p>
+<blockquote>
+<div>– n_possible_splits = (total_length-train_duration-gap_duration)//valid_duration
+– time_shift = valid_duratiopn n_possible_splits/n_slits</div></blockquote>
+<p>so the CV spans the whole dataset.
+If train_duration is not passed but n_split is,
+the training duration is increased to</p>
+<blockquote>
+<div>– train_duration = total_length-(self.gap_duration + self.valid_duration * self.n_splits)
+such that the shifting the entire window by one validation duration spans the whole training set</div></blockquote>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>date_serie</strong> (<em>pandas.Series</em>) – Series with the date, that should have all the indices of X used in split()</li>
+<li><strong>train_duration</strong> (<em>datetime.timedelta</em>) – historical training data.</li>
+<li><strong>valid_duration</strong> (<em>datetime.timedelta</em>) – retraining period.</li>
+<li><strong>gap_duration</strong> (<em>datetime.timedelta</em>) – forward looking window of the target.
+The period of the forward looking window necessary to create your target variable.
+This period is dropped at the end of your training folds due to lack of recent data.
+In production you would have not been able to create the target for that period, and you would have drop it from
+the training data.</li>
+<li><strong>n_splits</strong> (<em>int</em>) – number of splits</li>
+<li><strong>window</strong> (<em>string</em>) – ‘rolling’ window has fixed size and is shifted entirely
+‘expanding’ left side of window is fixed, right border increases each fold</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<dl class="method">
+<dt id="sklego.model_selection.TimeGapSplit.get_n_splits">
+<code class="descname">get_n_splits</code><span class="sig-paren">(</span><em>X=None</em>, <em>y=None</em>, <em>groups=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/model_selection.html#TimeGapSplit.get_n_splits"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.model_selection.TimeGapSplit.get_n_splits" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="sklego.model_selection.TimeGapSplit.split">
+<code class="descname">split</code><span class="sig-paren">(</span><em>X</em>, <em>y=None</em>, <em>groups=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/model_selection.html#TimeGapSplit.split"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.model_selection.TimeGapSplit.split" title="Permalink to this definition">¶</a></dt>
+<dd><p>Generate indices to split data into training and test set.
+:param pandas.DataFrame X:
+:param y: Always ignored, exists for compatibility
+:param groups: Always ignored, exists for compatibility</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="sklego.model_selection.TimeGapSplit.summary">
+<code class="descname">summary</code><span class="sig-paren">(</span><em>X</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/model_selection.html#TimeGapSplit.summary"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.model_selection.TimeGapSplit.summary" title="Permalink to this definition">¶</a></dt>
+<dd><p>Describe all folds
+:param pandas.DataFrame X:
+:returns: <code class="docutils literal notranslate"><span class="pre">pd.DataFrame</span></code> summary of all folds</p>
+</dd></dl>
+
+</dd></dl>
+
+<div class="toctree-wrapper compound">
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="naive_bayes.html" class="btn btn-neutral float-right" title="Naive Bayes" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="mixture.html" class="btn btn-neutral float-left" title="Mixture" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2019, Vincent, Matthijs and ManyOthers[tm]
+      
+        <span class="commit">
+          Revision <code>779a58d4</code>.
+        </span>
+      
+
+    </p>
+  </div>
+  Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> Read the Docs</span>
+      v: latest
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      <dl>
+        <dt>Versions</dt>
+        
+          <dd><a href="/en/latest/">latest</a></dd>
+        
+          <dd><a href="/en/stable/">stable</a></dd>
+        
+      </dl>
+      <dl>
+        <dt>Downloads</dt>
+        
+          <dd><a href="//scikit-lego.readthedocs.io/_/downloads/en/latest/htmlzip/">html</a></dd>
+        
+      </dl>
+      <dl>
+        <dt>On Read the Docs</dt>
+          <dd>
+            <a href="//readthedocs.org/projects/scikit-lego/?fromdocs=scikit-lego">Project Home</a>
+          </dd>
+          <dd>
+            <a href="//readthedocs.org/builds/scikit-lego/?fromdocs=scikit-lego">Builds</a>
+          </dd>
+      </dl>
+      <hr/>
+      Free document hosting provided by <a href="http://www.readthedocs.org">Read the Docs</a>.
+
+    </div>
+  </div>
+
+
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+ 
+<script>
+  (function (w,d,s,o,f,js,fjs) {
+  w[o] = w[o] || function () { (w[o].q = w[o].q || []).push(arguments) };
+  js = d.createElement(s), fjs = d.getElementsByTagName(s)[0];
+  js.id = o; js.src = f; js.async = 1; fjs.parentNode.insertBefore(js, fjs);
+  }(window, document, 'script', 'plausible', 'https://plausible.io/js/p.js'));
+
+  plausible('page')
+</script>
+
+
+</body>
+</html>

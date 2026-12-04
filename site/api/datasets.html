@@ -1,0 +1,780 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Datasets &mdash; scikit-lego 0.5.2 documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <script type="text/javascript" src="../_static/js/modernizr.min.js"></script>
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+        <script type="text/javascript" src="../_static/jquery.js"></script>
+        <script type="text/javascript" src="../_static/underscore.js"></script>
+        <script type="text/javascript" src="../_static/doctools.js"></script>
+        <script type="text/javascript" src="../_static/language_data.js"></script>
+        <script async="async" type="text/javascript" src="https://assets.readthedocs.org/static/javascript/readthedocs-doc-embed.js"></script>
+        <script async="async" type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-AMS-MML_HTMLorMML"></script>
+        <script type="text/x-mathjax-config">MathJax.Hub.Config({"tex2jax": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true, "ignoreClass": "document", "processClass": "math|output_area"}})</script>
+    
+    <script type="text/javascript" src="../_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/css/custom.css" type="text/css" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Decomposition" href="decomposition.html" />
+    <link rel="prev" title="Common" href="common.html" /> 
+
+<!-- RTD Extra Head -->
+
+<!-- 
+Always link to the latest version, as canonical.
+http://docs.readthedocs.org/en/latest/canonical.html
+-->
+<link rel="canonical" href="https://scikit-lego.readthedocs.io/en/latest/api/datasets.html" />
+
+<link rel="stylesheet" href="https://assets.readthedocs.org/static/css/readthedocs-doc-embed.css" type="text/css" />
+
+<script type="text/javascript" src="../_static/readthedocs-data.js"></script>
+
+<!-- Add page-specific data, which must exist in the page js, not global -->
+<script type="text/javascript">
+READTHEDOCS_DATA['page'] = "api/datasets"
+READTHEDOCS_DATA['source_suffix'] = ".rst"
+</script>
+
+<script type="text/javascript" src="https://assets.readthedocs.org/static/javascript/readthedocs-analytics.js" async="async"></script>
+
+<!-- end RTD <extrahead> -->
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="../index.html" class="icon icon-home"> scikit-lego
+          
+
+          
+          </a>
+
+          
+            
+            
+            
+              <div class="version">
+                latest
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <p class="caption"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contribution.html">Contribution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets.html">Datasets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../linear-models.html">Linear Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mixture-methods.html">Mixture Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../naive-bayes.html">Naive Bayes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../meta.html">Meta Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../fairness.html">Fairness</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../outliers.html">Outliers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../timegapsplit.html">Cross Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../preprocessing.html">Preprocessing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../debug_pipeline.html">Debug pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pandas_pipeline.html">Pandas pipelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributors.html">Hall of Fame</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rstudio.html">Lego in Rstudio</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">API Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="base.html">Base</a></li>
+<li class="toctree-l2"><a class="reference internal" href="common.html">Common</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Datasets</a><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="decomposition.html">Decomposition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dummy.html">Dummy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linear_model.html">Linear Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="meta.html">Meta</a></li>
+<li class="toctree-l2"><a class="reference internal" href="metrics.html">Metrics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mixture.html">Mixture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model_selection.html">Model Selection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="naive_bayes.html">Naive Bayes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pandas_utils.html">Pandas Utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pipeline.html">Pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="preprocessing.html">Preprocessing</a></li>
+</ul>
+</li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">scikit-lego</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="modules.html">API Reference</a> &raquo;</li>
+        
+      <li>Datasets</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+            
+              <a href="https://github.com/koaning/scikit-lego/blob/master/doc/api/datasets.rst" class="fa fa-github"> Edit on GitHub</a>
+            
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  
+<style>
+/* CSS overrides for sphinx_rtd_theme */
+
+/* 24px margin */
+.nbinput.nblast,
+.nboutput.nblast {
+    margin-bottom: 19px;  /* padding has already 5px */
+}
+
+/* ... except between code cells! */
+.nblast + .nbinput {
+    margin-top: -19px;
+}
+
+.admonition > p:before {
+    margin-right: 4px;  /* make room for the exclamation icon */
+}
+
+/* Fix math alignment, see https://github.com/rtfd/sphinx_rtd_theme/pull/686 */
+.math {
+    text-align: unset;
+}
+</style>
+<div class="section" id="module-sklego.datasets">
+<span id="datasets"></span><h1>Datasets<a class="headerlink" href="#module-sklego.datasets" title="Permalink to this headline">¶</a></h1>
+<dl class="function">
+<dt id="sklego.datasets.fetch_creditcard">
+<code class="descclassname">sklego.datasets.</code><code class="descname">fetch_creditcard</code><span class="sig-paren">(</span><em>*</em>, <em>cache=True</em>, <em>data_home=None</em>, <em>as_frame=False</em>, <em>return_X_y=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/datasets.html#fetch_creditcard"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.datasets.fetch_creditcard" title="Permalink to this definition">¶</a></dt>
+<dd><p>Load the creditcard dataset. Download it if necessary.</p>
+<p>Note that internally this is using <cite>fetch_openml</cite> from scikit-learn, which is experimental.</p>
+<table border="1" class="docutils">
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<tbody valign="top">
+<tr class="row-odd"><td>Samples total</td>
+<td>284807</td>
+</tr>
+<tr class="row-even"><td>Dimensionality</td>
+<td>29</td>
+</tr>
+<tr class="row-odd"><td>Features</td>
+<td>real</td>
+</tr>
+<tr class="row-even"><td>Target</td>
+<td>int 0, 1</td>
+</tr>
+</tbody>
+</table>
+<p>The datasets contains transactions made by credit cards in September 2013 by european
+cardholders. This dataset present transactions that occurred in two days, where we have
+492 frauds out of 284,807 transactions. The dataset is highly unbalanced, the positive
+class (frauds) account for 0.172% of all transactions.</p>
+<dl class="docutils">
+<dt>Please cite:</dt>
+<dd>Andrea Dal Pozzolo, Olivier Caelen, Reid A. Johnson and Gianluca Bontempi.
+Calibrating Probability with Undersampling for Unbalanced Classification.
+In Symposium on Computational Intelligence and Data Mining (CIDM), IEEE, 2015</dd>
+</dl>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>version</strong> – integer or ‘active’, default=’active’
+Version of the dataset. Can only be provided if also <code class="docutils literal notranslate"><span class="pre">name</span></code> is given.
+If ‘active’ the oldest version that’s still active is used. Since
+there may be more than one active version of a dataset, and those
+versions may fundamentally be different from one another, setting an
+exact version is highly recommended.</li>
+<li><strong>cache</strong> – boolean, default=True
+Whether to cache downloaded datasets using joblib.</li>
+<li><strong>data_home</strong> – optional, default: None
+Specify another download and cache folder for the datasets. By default
+all scikit-learn data is stored in ‘~/scikit_learn_data’ subfolders.</li>
+<li><strong>as_frame</strong> – boolean, default=False
+If True, the data is a pandas DataFrame including columns with
+appropriate dtypes (numeric, string or categorical). The target is
+a pandas DataFrame or Series depending on the number of target_columns.
+The Bunch will contain a <code class="docutils literal notranslate"><span class="pre">frame</span></code> attribute with the target and the
+data. If <code class="docutils literal notranslate"><span class="pre">return_X_y</span></code> is True, then <code class="docutils literal notranslate"><span class="pre">(data,</span> <span class="pre">target)</span></code> will be pandas
+DataFrames or Series as describe above.</li>
+<li><strong>return_X_y</strong> – : boolean, default=False.
+If True, returns <code class="docutils literal notranslate"><span class="pre">(data.data,</span> <span class="pre">data.target)</span></code> instead of a Bunch
+object.</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body">Dictionary-like object, with the following attributes.<blockquote>
+<div><ul class="simple">
+<li><dl class="first docutils">
+<dt>data</dt>
+<dd>ndarray, shape (284807, 29) if <code class="docutils literal notranslate"><span class="pre">as_frame</span></code> is True, <code class="docutils literal notranslate"><span class="pre">data</span></code> is a pandas object.</dd>
+</dl>
+</li>
+<li><dl class="first docutils">
+<dt>target</dt>
+<dd>ndarray, shape (284807, ) if <code class="docutils literal notranslate"><span class="pre">as_frame</span></code> is True, <code class="docutils literal notranslate"><span class="pre">target</span></code> is a pandas object.</dd>
+</dl>
+</li>
+<li><dl class="first docutils">
+<dt>feature_names</dt>
+<dd>Array of ordered feature names used in the dataset.</dd>
+</dl>
+</li>
+<li><dl class="first docutils">
+<dt>DESCR</dt>
+<dd>Description of the creditcard dataset. Best to use print.</dd>
+</dl>
+</li>
+</ul>
+</div></blockquote>
+</td>
+</tr>
+</tbody>
+</table>
+<p>This dataset consists of 284807 samples and 29 features.</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="sklego.datasets.load_abalone">
+<code class="descclassname">sklego.datasets.</code><code class="descname">load_abalone</code><span class="sig-paren">(</span><em>return_X_y=False</em>, <em>as_frame=False</em>, <em>**kwargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/datasets.html#load_abalone"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.datasets.load_abalone" title="Permalink to this definition">¶</a></dt>
+<dd><p>Loads the abalone dataset where the goal is to predict the gender of the creature.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>return_X_y</strong> – If True, returns <code class="docutils literal notranslate"><span class="pre">(data,</span> <span class="pre">target)</span></code> instead of a dict object.</li>
+<li><strong>as_frame</strong> – give the pandas dataframe instead of X, y matrices (default=False)</li>
+<li><strong>give_pandas</strong> – Deprecated since version 0.5.0. Please use as_frame instead.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Example:</th><td class="field-body"></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">sklego.datasets</span> <span class="k">import</span> <span class="n">load_abalone</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">load_abalone</span><span class="p">(</span><span class="n">return_X_y</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(4177, 8)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(4177,)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">load_abalone</span><span class="p">(</span><span class="n">as_frame</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">columns</span>
+<span class="go">Index([&#39;sex&#39;, &#39;length&#39;, &#39;diameter&#39;, &#39;height&#39;, &#39;whole_weight&#39;, &#39;shucked_weight&#39;,</span>
+<span class="go">       &#39;viscera_weight&#39;, &#39;shell_weight&#39;, &#39;rings&#39;],</span>
+<span class="go">      dtype=&#39;object&#39;)</span>
+</pre></div>
+</div>
+<p>The dataset was copied from Kaggle and can originally be found in: can be found in the following sources:</p>
+<ul class="simple">
+<li>Warwick J Nash, Tracy L Sellers, Simon R Talbot, Andrew J Cawthorn and Wes B Ford (1994)</li>
+</ul>
+<p>“The Population Biology of Abalone (_Haliotis_ species) in Tasmania.”
+Sea Fisheries Division, Technical Report No. 48 (ISSN 1034-3288)</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="sklego.datasets.load_arrests">
+<code class="descclassname">sklego.datasets.</code><code class="descname">load_arrests</code><span class="sig-paren">(</span><em>return_X_y=False</em>, <em>as_frame=False</em>, <em>**kwargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/datasets.html#load_arrests"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.datasets.load_arrests" title="Permalink to this definition">¶</a></dt>
+<dd><p>Loads the arrests dataset which can serve as a benchmark for fairness. It is data on
+the police treatment of individuals arrested in Toronto for simple possession of small
+quantities of marijuana. The goal is to predict whether or not the arrestee was released
+with a summons while maintaining a degree of fairness.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>return_X_y</strong> – If True, returns <code class="docutils literal notranslate"><span class="pre">(data,</span> <span class="pre">target)</span></code> instead of a dict object.</li>
+<li><strong>as_frame</strong> – give the pandas dataframe instead of X, y matrices (default=False)</li>
+<li><strong>give_pandas</strong> – Deprecated since version 0.5.0. Please use as_frame instead.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Example:</th><td class="field-body"></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">sklego.datasets</span> <span class="k">import</span> <span class="n">load_arrests</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">load_arrests</span><span class="p">(</span><span class="n">return_X_y</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(5226, 7)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(5226,)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">load_arrests</span><span class="p">(</span><span class="n">as_frame</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">columns</span>
+<span class="go">Index([&#39;released&#39;, &#39;colour&#39;, &#39;year&#39;, &#39;age&#39;, &#39;sex&#39;, &#39;employed&#39;, &#39;citizen&#39;,</span>
+<span class="go">       &#39;checks&#39;],</span>
+<span class="go">      dtype=&#39;object&#39;)</span>
+</pre></div>
+</div>
+<p>The dataset was copied from the carData R package and can originally be found in:</p>
+<ul class="simple">
+<li>Personal communication from Michael Friendly, York University.</li>
+</ul>
+<p>The documentation page of the dataset from the package can be viewed here:
+<a class="reference external" href="http://vincentarelbundock.github.io/Rdatasets/doc/carData/Arrests.html">http://vincentarelbundock.github.io/Rdatasets/doc/carData/Arrests.html</a></p>
+</dd></dl>
+
+<dl class="function">
+<dt id="sklego.datasets.load_chicken">
+<code class="descclassname">sklego.datasets.</code><code class="descname">load_chicken</code><span class="sig-paren">(</span><em>return_X_y=False</em>, <em>as_frame=False</em>, <em>**kwargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/datasets.html#load_chicken"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.datasets.load_chicken" title="Permalink to this definition">¶</a></dt>
+<dd><p>Loads the chicken dataset. The chicken data has 578 rows and 4 columns
+from an experiment on the effect of diet on early growth of chicks.
+The body weights of the chicks were measured at birth and every second
+day thereafter until day 20. They were also measured on day 21.
+There were four groups on chicks on different protein diets.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>return_X_y</strong> – If True, returns <code class="docutils literal notranslate"><span class="pre">(data,</span> <span class="pre">target)</span></code> instead of a dict object.</li>
+<li><strong>as_frame</strong> – give the pandas dataframe instead of X, y matrices (default=False)</li>
+<li><strong>give_pandas</strong> – Deprecated since version 0.5.0. Please use as_frame instead.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Example:</th><td class="field-body"></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">sklego.datasets</span> <span class="k">import</span> <span class="n">load_chicken</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">load_chicken</span><span class="p">(</span><span class="n">return_X_y</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(578, 3)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(578,)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">load_chicken</span><span class="p">(</span><span class="n">as_frame</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">columns</span>
+<span class="go">Index([&#39;weight&#39;, &#39;time&#39;, &#39;chick&#39;, &#39;diet&#39;], dtype=&#39;object&#39;)</span>
+</pre></div>
+</div>
+<p>The datasets can be found in the following sources:</p>
+<ul class="simple">
+<li>Crowder, M. and Hand, D. (1990), Analysis of Repeated Measures, Chapman and Hall (example 5.3)</li>
+<li>Hand, D. and Crowder, M. (1996), Practical Longitudinal Data Analysis, Chapman and Hall (table A.2)</li>
+</ul>
+</dd></dl>
+
+<dl class="function">
+<dt id="sklego.datasets.load_hearts">
+<code class="descclassname">sklego.datasets.</code><code class="descname">load_hearts</code><span class="sig-paren">(</span><em>return_X_y=False</em>, <em>as_frame=False</em>, <em>**kwargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/datasets.html#load_hearts"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.datasets.load_hearts" title="Permalink to this definition">¶</a></dt>
+<dd><p>Loads the Cleveland Heart Diseases dataset. The goal is to predict the presence of a heart disease (target values 1, 2, 3, and 4).
+The data originates from research to heart diseases by four institutions and originally contains 76 attributes.
+Yet, all published experiments refer to using a subset of 13 features and one target.
+This implementation loads the Cleveland dataset of the research which is the only set used by ML researchers to this date.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>return_X_y</strong> – If True, returns <code class="docutils literal notranslate"><span class="pre">(data,</span> <span class="pre">target)</span></code> instead of a dict object.</li>
+<li><strong>as_frame</strong> – give the pandas dataframe instead of X, y matrices (default=False)</li>
+<li><strong>give_pandas</strong> – Deprecated since version 0.5.0. Please use as_frame instead.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Example:</th><td class="field-body"></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">load_hearts</span><span class="p">(</span><span class="n">return_X_y</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(303, 13)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(303,)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">df</span> <span class="o">=</span> <span class="n">load_hearts</span><span class="p">(</span><span class="n">as_frame</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">df</span><span class="o">.</span><span class="n">columns</span>
+<span class="go">Index([&#39;age&#39;, &#39;sex&#39;, &#39;cp&#39;, &#39;trestbps&#39;, &#39;chol&#39;, &#39;fbs&#39;, &#39;restecg&#39;, &#39;thalach&#39;,</span>
+<span class="go">       &#39;exang&#39;, &#39;oldpeak&#39;, &#39;slope&#39;, &#39;ca&#39;, &#39;thal&#39;, &#39;target&#39;],</span>
+<span class="go">      dtype=&#39;object&#39;)</span>
+</pre></div>
+</div>
+<p>The dataset can originally be found here:
+<a class="reference external" href="https://archive.ics.uci.edu/ml/datasets/Heart+Disease">https://archive.ics.uci.edu/ml/datasets/Heart+Disease</a></p>
+<p>The responsible institutions for the entire database are:</p>
+<ol class="arabic simple">
+<li>Hungarian Institute of Cardiology. Budapest: Andras Janosi, M.D.</li>
+<li>University Hospital, Zurich, Switzerland: William Steinbrunn, M.D.</li>
+<li>University Hospital, Basel, Switzerland: Matthias Pfisterer, M.D.</li>
+<li>V.A. Medical Center, Long Beach and Cleveland Clinic Foundation: Robert Detrano, M.D., Ph.D.</li>
+</ol>
+<p>The documentation of the dataset can be viewed here:
+<a class="reference external" href="https://archive.ics.uci.edu/ml/machine-learning-databases/heart-disease/heart-disease.names">https://archive.ics.uci.edu/ml/machine-learning-databases/heart-disease/heart-disease.names</a></p>
+</dd></dl>
+
+<dl class="function">
+<dt id="sklego.datasets.load_heroes">
+<code class="descclassname">sklego.datasets.</code><code class="descname">load_heroes</code><span class="sig-paren">(</span><em>return_X_y=False</em>, <em>as_frame=False</em>, <em>**kwargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/datasets.html#load_heroes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.datasets.load_heroes" title="Permalink to this definition">¶</a></dt>
+<dd><p>A dataset from a video game: “heroes of the storm”. The goal of the dataset
+is to predict the attack type. Note that the pandas dataset returns more information.
+This is because we wanted to keep the X simple in the return_X_y case.
+:param return_X_y: If True, returns <code class="docutils literal notranslate"><span class="pre">(data,</span> <span class="pre">target)</span></code> instead of a dict object.
+:param as_frame: give the pandas dataframe instead of X, y matrices (default=False)
+:param give_pandas: Deprecated since version 0.5.0. Please use as_frame instead.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Example:</th><td class="field-body"></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">load_heroes</span><span class="p">(</span><span class="n">return_X_y</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(84, 2)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(84,)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">df</span> <span class="o">=</span> <span class="n">load_heroes</span><span class="p">(</span><span class="n">as_frame</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">df</span><span class="o">.</span><span class="n">columns</span>
+<span class="go">Index([&#39;name&#39;, &#39;attack_type&#39;, &#39;role&#39;, &#39;health&#39;, &#39;attack&#39;, &#39;attack_spd&#39;], dtype=&#39;object&#39;)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="function">
+<dt id="sklego.datasets.load_penguins">
+<code class="descclassname">sklego.datasets.</code><code class="descname">load_penguins</code><span class="sig-paren">(</span><em>return_X_y=False</em>, <em>as_frame=False</em>, <em>**kwargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/datasets.html#load_penguins"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.datasets.load_penguins" title="Permalink to this definition">¶</a></dt>
+<dd><p>Loads the penguins dataset, which is a lovely alternative for the iris dataset. We’ve
+added this dataset for educational use.</p>
+<p>Data were collected and made available by Dr. Kristen Gorman and the Palmer Station,
+Antarctica LTER, a member of the Long Term Ecological Research Network. The goal
+of the dataset is to predict which species of penguin a penguin belongs to.</p>
+<p>This data originally appeared as a R package and R users can find this data
+in the palmerpenguins package <a class="reference external" href="https://github.com/allisonhorst/palmerpenguins">https://github.com/allisonhorst/palmerpenguins</a>.
+You can also go to the repository for some lovely images that explain the dataset.</p>
+<p>To cite this dataset in publications use:</p>
+<p>Gorman KB, Williams TD, Fraser WR (2014) Ecological Sexual Dimorphism
+and Environmental Variability within a Community of Antarctic
+Penguins (Genus Pygoscelis). PLoS ONE 9(3): e90081.
+<a class="reference external" href="https://doi.org/10.1371/journal.pone.0090081">https://doi.org/10.1371/journal.pone.0090081</a></p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>return_X_y</strong> – If True, returns <code class="docutils literal notranslate"><span class="pre">(data,</span> <span class="pre">target)</span></code> instead of a dict object.</li>
+<li><strong>as_frame</strong> – give the pandas dataframe instead of X, y matrices (default=False)</li>
+<li><strong>give_pandas</strong> – Deprecated since version 0.5.0. Please use as_frame instead.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Example:</th><td class="field-body"></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">sklego.datasets</span> <span class="k">import</span> <span class="n">load_penguins</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">load_penguins</span><span class="p">(</span><span class="n">return_X_y</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(344, 6)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(344,)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">load_penguins</span><span class="p">(</span><span class="n">as_frame</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">columns</span>
+<span class="go">Index([&#39;species&#39;, &#39;island&#39;, &#39;bill_length_mm&#39;, &#39;bill_depth_mm&#39;,</span>
+<span class="go">   &#39;flipper_length_mm&#39;, &#39;body_mass_g&#39;, &#39;sex&#39;],</span>
+<span class="go">  dtype=&#39;object&#39;)</span>
+</pre></div>
+</div>
+<p>Anyone interested in publishing the data should contact
+<a class="reference external" href="https://www.uaf.edu/cfos/people/faculty/detail/kristen-gorman.php">Dr. Kristen Gorman</a>
+about analysis and working together on any final products.</p>
+<p>From Gorman et al. (2014):</p>
+<p>&gt; “Data reported here are publicly available within the PAL-LTER data
+&gt; system (datasets #219, 220, and 221):
+&gt; <a class="reference external" href="http://oceaninformatics.ucsd.edu/datazoo/data/pallter/datasets">http://oceaninformatics.ucsd.edu/datazoo/data/pallter/datasets</a>.
+&gt; Individuals interested in using these data are therefore expected to
+&gt; follow the US LTER Network’s Data Access Policy, Requirements and Use
+&gt; Agreement: <a class="reference external" href="https://lternet.edu/data-access-policy/">https://lternet.edu/data-access-policy/</a>.”</p>
+<p><strong>Please cite data using the following:</strong></p>
+<p><strong>Adélie penguins:</strong></p>
+<blockquote>
+<div><ul class="simple">
+<li>Palmer Station Antarctica LTER and K. Gorman, 2020. Structural size
+measurements and isotopic signatures of foraging among adult male
+and female Adélie penguins (<em>Pygoscelis adeliae</em>) nesting along the
+Palmer Archipelago near Palmer Station, 2007-2009 ver 5.
+Environmental Data Initiative.
+<a class="reference external" href="https://doi.org/10.6073/pasta/98b16d7d563f265cb52372c8ca99e60f">https://doi.org/10.6073/pasta/98b16d7d563f265cb52372c8ca99e60f</a>
+(Accessed 2020-06-08).</li>
+</ul>
+</div></blockquote>
+<p><strong>Gentoo penguins:</strong></p>
+<blockquote>
+<div><ul class="simple">
+<li>Palmer Station Antarctica LTER and K. Gorman, 2020. Structural size
+measurements and isotopic signatures of foraging among adult male
+and female Gentoo penguin (<em>Pygoscelis papua</em>) nesting along the
+Palmer Archipelago near Palmer Station, 2007-2009 ver 5.
+Environmental Data Initiative.
+<a class="reference external" href="https://doi.org/10.6073/pasta/7fca67fb28d56ee2ffa3d9370ebda689">https://doi.org/10.6073/pasta/7fca67fb28d56ee2ffa3d9370ebda689</a>
+(Accessed 2020-06-08).</li>
+</ul>
+</div></blockquote>
+<p><strong>Chinstrap penguins:</strong></p>
+<blockquote>
+<div><ul class="simple">
+<li>Palmer Station Antarctica LTER and K. Gorman, 2020. Structural size
+measurements and isotopic signatures of foraging among adult male
+and female Chinstrap penguin (<em>Pygoscelis antarcticus</em>) nesting
+along the Palmer Archipelago near Palmer Station, 2007-2009 ver 6.
+Environmental Data Initiative.
+<a class="reference external" href="https://doi.org/10.6073/pasta/c14dfcfada8ea13a17536e73eb6fbe9e">https://doi.org/10.6073/pasta/c14dfcfada8ea13a17536e73eb6fbe9e</a>
+(Accessed 2020-06-08).</li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
+<dl class="function">
+<dt id="sklego.datasets.make_simpleseries">
+<code class="descclassname">sklego.datasets.</code><code class="descname">make_simpleseries</code><span class="sig-paren">(</span><em>n_samples=1825</em>, <em>trend=0.001</em>, <em>season_trend=0.001</em>, <em>noise=0.5</em>, <em>as_frame=False</em>, <em>seed=None</em>, <em>stack_noise=False</em>, <em>start_date=None</em>, <em>**kwargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/sklego/datasets.html#make_simpleseries"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#sklego.datasets.make_simpleseries" title="Permalink to this definition">¶</a></dt>
+<dd><p>Generate a very simple timeseries dataset to play with. The generator
+assumes to generate daily data with a season, trend and noise.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>n_samples</strong> – The number of days to simulate the timeseries for.</li>
+<li><strong>trend</strong> – The long term trend in the dataset.</li>
+<li><strong>season_trend</strong> – The long term trend in the seasonality.</li>
+<li><strong>noise</strong> – The noise that is applied to the dataset.</li>
+<li><strong>as_frame</strong> – Return a pandas dataframe instead of a numpy array.</li>
+<li><strong>seed</strong> – The seed value for the randomness.</li>
+<li><strong>stack_noise</strong> – Set the noise to be stacked by a cumulative sum.</li>
+<li><strong>start_date</strong> – Also add a start date (only works if <a href="#id1"><span class="problematic" id="id2">`</span></a>as_frame`=True).</li>
+<li><strong>give_pandas</strong> – Deprecated since version 0.5.0. Please use as_frame instead.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first">numpy array unless dataframe is specified</p>
+</td>
+</tr>
+<tr class="field-odd field"><th class="field-name">Example:</th><td class="field-body"></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">sklego.datasets</span> <span class="k">import</span> <span class="n">make_simpleseries</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">make_simpleseries</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="go">array([-0.34078806, -0.61828731, -0.18458236, ..., -0.27547402,</span>
+<span class="go">       -0.38237413,  0.13489355])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">make_simpleseries</span><span class="p">(</span><span class="n">as_frame</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">start_date</span><span class="o">=</span><span class="s2">&quot;2018-01-01&quot;</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="go">         yt       date</span>
+<span class="go">0 -0.340788 2018-01-01</span>
+<span class="go">1 -0.618287 2018-01-02</span>
+<span class="go">2 -0.184582 2018-01-03</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<div class="toctree-wrapper compound">
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="decomposition.html" class="btn btn-neutral float-right" title="Decomposition" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="common.html" class="btn btn-neutral float-left" title="Common" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2019, Vincent, Matthijs and ManyOthers[tm]
+      
+        <span class="commit">
+          Revision <code>779a58d4</code>.
+        </span>
+      
+
+    </p>
+  </div>
+  Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> Read the Docs</span>
+      v: latest
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      <dl>
+        <dt>Versions</dt>
+        
+          <dd><a href="/en/latest/">latest</a></dd>
+        
+          <dd><a href="/en/stable/">stable</a></dd>
+        
+      </dl>
+      <dl>
+        <dt>Downloads</dt>
+        
+          <dd><a href="//scikit-lego.readthedocs.io/_/downloads/en/latest/htmlzip/">html</a></dd>
+        
+      </dl>
+      <dl>
+        <dt>On Read the Docs</dt>
+          <dd>
+            <a href="//readthedocs.org/projects/scikit-lego/?fromdocs=scikit-lego">Project Home</a>
+          </dd>
+          <dd>
+            <a href="//readthedocs.org/builds/scikit-lego/?fromdocs=scikit-lego">Builds</a>
+          </dd>
+      </dl>
+      <hr/>
+      Free document hosting provided by <a href="http://www.readthedocs.org">Read the Docs</a>.
+
+    </div>
+  </div>
+
+
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+ 
+<script>
+  (function (w,d,s,o,f,js,fjs) {
+  w[o] = w[o] || function () { (w[o].q = w[o].q || []).push(arguments) };
+  js = d.createElement(s), fjs = d.getElementsByTagName(s)[0];
+  js.id = o; js.src = f; js.async = 1; fjs.parentNode.insertBefore(js, fjs);
+  }(window, document, 'script', 'plausible', 'https://plausible.io/js/p.js'));
+
+  plausible('page')
+</script>
+
+
+</body>
+</html>

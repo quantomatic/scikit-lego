@@ -1,0 +1,855 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Preprocessing &mdash; scikit-lego 0.3.0 documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <script type="text/javascript" src="_static/js/modernizr.min.js"></script>
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script type="text/javascript" src="_static/jquery.js"></script>
+        <script type="text/javascript" src="_static/underscore.js"></script>
+        <script type="text/javascript" src="_static/doctools.js"></script>
+        <script type="text/javascript" src="_static/language_data.js"></script>
+        <script type="text/javascript" src="https://assets.readthedocs.org/static/javascript/readthedocs-doc-embed.js"></script>
+        <script async="async" type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-AMS-MML_HTMLorMML"></script>
+        <script type="text/x-mathjax-config">MathJax.Hub.Config({"tex2jax": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true, "ignoreClass": "document", "processClass": "math|output_area"}})</script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/css/custom.css" type="text/css" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Debug pipeline" href="debug_pipeline.html" />
+    <link rel="prev" title="Cross Validation" href="timegapsplit.html" /> 
+
+<!-- RTD Extra Head -->
+
+<!-- 
+Always link to the latest version, as canonical.
+http://docs.readthedocs.org/en/latest/canonical.html
+-->
+<link rel="canonical" href="https://scikit-lego.readthedocs.io/en/latest/preprocessing.html" />
+
+<link rel="stylesheet" href="https://assets.readthedocs.org/static/css/readthedocs-doc-embed.css" type="text/css" />
+
+<script type="text/javascript" src="_static/readthedocs-data.js"></script>
+
+<!-- Add page-specific data, which must exist in the page js, not global -->
+<script type="text/javascript">
+READTHEDOCS_DATA['page'] = "preprocessing"
+READTHEDOCS_DATA['source_suffix'] = ".ipynb"
+</script>
+
+<script type="text/javascript" src="https://assets.readthedocs.org/static/javascript/readthedocs-analytics.js"></script>
+
+<!-- end RTD <extrahead> -->
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="index.html" class="icon icon-home"> scikit-lego
+          
+
+          
+          </a>
+
+          
+            
+            
+            
+              <div class="version">
+                latest
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <p class="caption"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contribution.html">Contribution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mixture-methods.html">Mixture Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="naive-bayes.html">Naive Bayes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="meta.html">Meta Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="meta.html#Confusion-Balancer">Confusion Balancer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fairness.html">Fairness</a></li>
+<li class="toctree-l1"><a class="reference internal" href="timegapsplit.html">Cross Validation</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Preprocessing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#Estimators-as-Transformers">Estimators as Transformers</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#Example-1">Example 1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Example-2">Example 2</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#Column-Capping">Column Capping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#Patsy-Formulas">Patsy Formulas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#Repeating-Basis-Function-Transformer">Repeating Basis Function Transformer</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#Example">Example</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="debug_pipeline.html">Debug pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pandas_pipeline.html">Pandas pipelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/modules.html">API Reference</a></li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">scikit-lego</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html">Docs</a> &raquo;</li>
+        
+      <li>Preprocessing</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+            
+              <a href="https://github.com/koaning/scikit-lego/blob/master/doc/preprocessing.ipynb" class="fa fa-github"> Edit on GitHub</a>
+            
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  
+<style>
+/* CSS for nbsphinx extension */
+
+/* remove conflicting styling from Sphinx themes */
+div.nbinput,
+div.nbinput div.prompt,
+div.nbinput div.input_area,
+div.nbinput div[class*=highlight],
+div.nbinput div[class*=highlight] pre,
+div.nboutput,
+div.nbinput div.prompt,
+div.nbinput div.output_area,
+div.nboutput div[class*=highlight],
+div.nboutput div[class*=highlight] pre {
+    background: none;
+    border: none;
+    padding: 0 0;
+    margin: 0;
+    box-shadow: none;
+}
+
+/* avoid gaps between output lines */
+div.nboutput div[class*=highlight] pre {
+    line-height: normal;
+}
+
+/* input/output containers */
+div.nbinput,
+div.nboutput {
+    display: -webkit-flex;
+    display: flex;
+    align-items: flex-start;
+    margin: 0;
+    width: 100%;
+}
+@media (max-width: 540px) {
+    div.nbinput,
+    div.nboutput {
+        flex-direction: column;
+    }
+}
+
+/* input container */
+div.nbinput {
+    padding-top: 5px;
+}
+
+/* last container */
+div.nblast {
+    padding-bottom: 5px;
+}
+
+/* input prompt */
+div.nbinput div.prompt pre {
+    color: #307FC1;
+}
+
+/* output prompt */
+div.nboutput div.prompt pre {
+    color: #BF5B3D;
+}
+
+/* all prompts */
+div.nbinput div.prompt,
+div.nboutput div.prompt {
+    min-width: 5ex;
+    padding-top: 0.4em;
+    padding-right: 0.4em;
+    text-align: right;
+    flex: 0;
+}
+@media (max-width: 540px) {
+    div.nbinput div.prompt,
+    div.nboutput div.prompt {
+        text-align: left;
+        padding: 0.4em;
+    }
+    div.nboutput div.prompt.empty {
+        padding: 0;
+    }
+}
+
+/* disable scrollbars on prompts */
+div.nbinput div.prompt pre,
+div.nboutput div.prompt pre {
+    overflow: hidden;
+}
+
+/* input/output area */
+div.nbinput div.input_area,
+div.nboutput div.output_area {
+    padding: 0.4em;
+    -webkit-flex: 1;
+    flex: 1;
+    overflow: auto;
+}
+@media (max-width: 540px) {
+    div.nbinput div.input_area,
+    div.nboutput div.output_area {
+        width: 100%;
+    }
+}
+
+/* input area */
+div.nbinput div.input_area {
+    border: 1px solid #e0e0e0;
+    border-radius: 2px;
+    background: #f5f5f5;
+}
+
+/* override MathJax center alignment in output cells */
+div.nboutput div[class*=MathJax] {
+    text-align: left !important;
+}
+
+/* override sphinx.ext.imgmath center alignment in output cells */
+div.nboutput div.math p {
+    text-align: left;
+}
+
+/* standard error */
+div.nboutput div.output_area.stderr {
+    background: #fdd;
+}
+
+/* ANSI colors */
+.ansi-black-fg { color: #3E424D; }
+.ansi-black-bg { background-color: #3E424D; }
+.ansi-black-intense-fg { color: #282C36; }
+.ansi-black-intense-bg { background-color: #282C36; }
+.ansi-red-fg { color: #E75C58; }
+.ansi-red-bg { background-color: #E75C58; }
+.ansi-red-intense-fg { color: #B22B31; }
+.ansi-red-intense-bg { background-color: #B22B31; }
+.ansi-green-fg { color: #00A250; }
+.ansi-green-bg { background-color: #00A250; }
+.ansi-green-intense-fg { color: #007427; }
+.ansi-green-intense-bg { background-color: #007427; }
+.ansi-yellow-fg { color: #DDB62B; }
+.ansi-yellow-bg { background-color: #DDB62B; }
+.ansi-yellow-intense-fg { color: #B27D12; }
+.ansi-yellow-intense-bg { background-color: #B27D12; }
+.ansi-blue-fg { color: #208FFB; }
+.ansi-blue-bg { background-color: #208FFB; }
+.ansi-blue-intense-fg { color: #0065CA; }
+.ansi-blue-intense-bg { background-color: #0065CA; }
+.ansi-magenta-fg { color: #D160C4; }
+.ansi-magenta-bg { background-color: #D160C4; }
+.ansi-magenta-intense-fg { color: #A03196; }
+.ansi-magenta-intense-bg { background-color: #A03196; }
+.ansi-cyan-fg { color: #60C6C8; }
+.ansi-cyan-bg { background-color: #60C6C8; }
+.ansi-cyan-intense-fg { color: #258F8F; }
+.ansi-cyan-intense-bg { background-color: #258F8F; }
+.ansi-white-fg { color: #C5C1B4; }
+.ansi-white-bg { background-color: #C5C1B4; }
+.ansi-white-intense-fg { color: #A1A6B2; }
+.ansi-white-intense-bg { background-color: #A1A6B2; }
+
+.ansi-default-inverse-fg { color: #FFFFFF; }
+.ansi-default-inverse-bg { background-color: #000000; }
+
+.ansi-bold { font-weight: bold; }
+.ansi-underline { text-decoration: underline; }
+
+/* Some additional styling taken form the Jupyter notebook CSS */
+div.rendered_html table {
+  border: none;
+  border-collapse: collapse;
+  border-spacing: 0;
+  color: black;
+  font-size: 12px;
+  table-layout: fixed;
+}
+div.rendered_html thead {
+  border-bottom: 1px solid black;
+  vertical-align: bottom;
+}
+div.rendered_html tr,
+div.rendered_html th,
+div.rendered_html td {
+  text-align: right;
+  vertical-align: middle;
+  padding: 0.5em 0.5em;
+  line-height: normal;
+  white-space: normal;
+  max-width: none;
+  border: none;
+}
+div.rendered_html th {
+  font-weight: bold;
+}
+div.rendered_html tbody tr:nth-child(odd) {
+  background: #f5f5f5;
+}
+div.rendered_html tbody tr:hover {
+  background: rgba(66, 165, 245, 0.2);
+}
+
+/* CSS overrides for sphinx_rtd_theme */
+
+/* 24px margin */
+.nbinput.nblast,
+.nboutput.nblast {
+    margin-bottom: 19px;  /* padding has already 5px */
+}
+
+/* ... except between code cells! */
+.nblast + .nbinput {
+    margin-top: -19px;
+}
+
+.admonition > p:before {
+    margin-right: 4px;  /* make room for the exclamation icon */
+}
+
+/* Fix math alignment, see https://github.com/rtfd/sphinx_rtd_theme/pull/686 */
+.math {
+    text-align: unset;
+}
+</style>
+<div class="section" id="Preprocessing">
+<h1>Preprocessing<a class="headerlink" href="#Preprocessing" title="Permalink to this headline">¶</a></h1>
+<p>There are many preprocessors in scikit-lego and in this document we would like to highlight a few such that you might be inspired to use pipelines a little bit more flexibly.</p>
+<div class="section" id="Estimators-as-Transformers">
+<h2>Estimators as Transformers<a class="headerlink" href="#Estimators-as-Transformers" title="Permalink to this headline">¶</a></h2>
+<p>Sometimes you’d like the output of a model to be available as a feature that you might use as input for another model. The issue here is that scikit learn pipelines usually only allow a single model at the end of a pipeline. One solution to this problem is to turn the model into a transformer. To convert a model to become a transformer you can use the <code class="docutils literal notranslate"><span class="pre">EstimatorTransformer</span></code> from the <code class="docutils literal notranslate"><span class="pre">meta</span></code> module.</p>
+<div class="section" id="Example-1">
+<h3>Example 1<a class="headerlink" href="#Example-1" title="Permalink to this headline">¶</a></h3>
+<p>Let’s demonstrate one example. Below we describe how to create a pipeline with two models that each see the same dataset. Note that the output of this pipeline is still only a transformer pipeline.</p>
+<p><img alt="img1" src="_images/estimator-transformer-1.png" /></p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre>
+<span></span>import numpy as np
+import pandas as pd
+
+from sklearn.pipeline import FeatureUnion, Pipeline
+from sklearn.linear_model import LinearRegression, Ridge
+
+from sklego.meta import EstimatorTransformer
+from sklego.preprocessing import ColumnSelector
+
+np.random.seed(42)
+n = 1000
+X = np.random.uniform(0, 1, (n, 2))
+y = X.sum(axis=1) + np.random.uniform(0, 1, (n,))
+df = pd.DataFrame({&quot;x1&quot;: X[:, 0], &quot;x2&quot;: X[:, 1], &quot;y&quot;: y})
+
+pipeline = Pipeline([
+    (&quot;grab_columns&quot;, ColumnSelector([&quot;x1&quot;, &quot;x2&quot;])),
+    (&quot;ml_features&quot;, FeatureUnion([
+        (&quot;model_1&quot;,  EstimatorTransformer(LinearRegression())),
+        (&quot;model_2&quot;,  EstimatorTransformer(Ridge()))
+    ]))
+])
+
+pipeline.fit(df, y).transform(df)
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="output_area highlight-none notranslate"><div class="highlight"><pre>
+<span></span>array([[1.84239085, 1.8381264 ],
+       [1.84487058, 1.84095898],
+       [0.78867225, 0.79690879],
+       ...,
+       [1.92562838, 1.92076151],
+       [1.52504886, 1.52524312],
+       [0.81791076, 0.82568794]])
+</pre></div>
+</div>
+</div>
+</div>
+<div class="section" id="Example-2">
+<h3>Example 2<a class="headerlink" href="#Example-2" title="Permalink to this headline">¶</a></h3>
+<p>Here’s another example that works a little bit differently. Here we have two models that each see different data.</p>
+<p><img alt="img2" src="_images/estimator-transformer-2.png" /></p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre>
+<span></span>pipeline = Pipeline([
+    (&quot;grab_columns&quot;, ColumnSelector([&quot;x1&quot;, &quot;x2&quot;])),
+    (&quot;ml_features&quot;, FeatureUnion([
+        (&quot;p1&quot;, Pipeline([
+            (&quot;grab1&quot;, ColumnSelector([&quot;x1&quot;])),
+            (&quot;mod1&quot;, EstimatorTransformer(LinearRegression()))
+        ])),
+        (&quot;p2&quot;, Pipeline([
+            (&quot;grab2&quot;, ColumnSelector([&quot;x2&quot;])),
+            (&quot;mod2&quot;, EstimatorTransformer(LinearRegression()))
+        ]))
+    ]))
+])
+
+pipeline.fit(df, y).transform(df)
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="output_area highlight-none notranslate"><div class="highlight"><pre>
+<span></span>array([[1.3810049 , 1.96265338],
+       [1.75182446, 1.5942067 ],
+       [1.15431258, 1.13093337],
+       ...,
+       [1.7719303 , 1.65521752],
+       [1.98484405, 1.03984466],
+       [1.05164825, 1.26300114]])
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="section" id="Column-Capping">
+<h2>Column Capping<a class="headerlink" href="#Column-Capping" title="Permalink to this headline">¶</a></h2>
+<p>Some models are great at interpolation but less good at extrapolation. One way to potentially circumvent this problem is by capping extreme valeus that occur in the dataset <strong>X</strong>.</p>
+<p><img alt="img3" src="_images/column-capper.png" /></p>
+<p>To see how they work we demonstrate a few examples below.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre>
+<span></span>import numpy as np
+import pandas as pd
+from sklego.preprocessing import ColumnCapper
+
+np.random.seed(42)
+X = np.random.uniform(0, 1, (100000, 2))
+
+cc = ColumnCapper()
+output = cc.fit(X).transform(X)
+print(f&quot;min capped at  5th quantile: {output.min(axis=0)}&quot;)
+print(f&quot;max capped at 95th quantile: {output.max(axis=0)}&quot;)
+
+cc = ColumnCapper(quantile_range=(10, 90))
+output = cc.fit(X).transform(X)
+print(f&quot;min capped at 10th quantile: {output.min(axis=0)}&quot;)
+print(f&quot;max capped at 90th quantile: {output.max(axis=0)}&quot;)
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+min capped at  5th quantile: [0.05120598 0.0502972 ]
+max capped at 95th quantile: [0.94966328 0.94964339]
+min capped at 10th quantile: [0.10029693 0.09934085]
+max capped at 90th quantile: [0.90020412 0.89859006]
+</pre></div></div>
+</div>
+<p>Note that the column capper does not deal with missing values but it does support pandas dataframes as well as infinite values.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre>
+<span></span>arr = np.array([[0.0, np.inf],
+                [-np.inf, 1.0]])
+cc.transform(arr)
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="output_area highlight-none notranslate"><div class="highlight"><pre>
+<span></span>array([[0.10029693, 0.89859006],
+       [0.10029693, 0.89859006]])
+</pre></div>
+</div>
+</div>
+</div>
+<div class="section" id="Patsy-Formulas">
+<h2>Patsy Formulas<a class="headerlink" href="#Patsy-Formulas" title="Permalink to this headline">¶</a></h2>
+<p>If you’re used to the statistical programming language R you might have seen a formula object before. This is an object that represents a shorthand way to design variables used in a statistical model. The python project <a class="reference external" href="https://patsy.readthedocs.io/en/latest/">patsy</a> took this idea and made it available for python. From sklego we’ve made a wrapper such that you can also use these in your pipelines.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre>
+<span></span>import pandas as pd
+from sklego.preprocessing import PatsyTransformer
+
+df = pd.DataFrame({&quot;a&quot;: [1, 2, 3, 4, 5],
+                   &quot;b&quot;: [&quot;yes&quot;, &quot;yes&quot;, &quot;no&quot;, &quot;maybe&quot;, &quot;yes&quot;],
+                   &quot;y&quot;: [2, 2, 4, 4, 6]})
+X, y = df[[&quot;a&quot;, &quot;b&quot;]], df[[&quot;y&quot;]].values
+pt = PatsyTransformer(&quot;a + np.log(a) + b&quot;)
+pt.fit(X, y).transform(X)
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="output_area highlight-none notranslate"><div class="highlight"><pre>
+<span></span>DesignMatrix with shape (5, 5)
+  Intercept  b[T.no]  b[T.yes]  a  np.log(a)
+          1        0         1  1    0.00000
+          1        0         1  2    0.69315
+          1        1         0  3    1.09861
+          1        0         0  4    1.38629
+          1        0         1  5    1.60944
+  Terms:
+    &#39;Intercept&#39; (column 0)
+    &#39;b&#39; (columns 1:3)
+    &#39;a&#39; (column 3)
+    &#39;np.log(a)&#39; (column 4)
+</pre></div>
+</div>
+</div>
+<p>You might notice that the first column contains the constant array equal to one. You might also expect 3 dummy variable columns instead of 2. This is because the design matrix from patsy attempts to keep the columns in the matrix linearly independant of eachother.</p>
+<p>If this is not something you’d want to create you can choose to omit it by indicating “-1” in the formula.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre>
+<span></span>pt = PatsyTransformer(&quot;a + np.log(a) + b - 1&quot;)
+pt.fit(X, y).transform(X)
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="output_area highlight-none notranslate"><div class="highlight"><pre>
+<span></span>DesignMatrix with shape (5, 5)
+  b[maybe]  b[no]  b[yes]  a  np.log(a)
+         0      0       1  1    0.00000
+         0      0       1  2    0.69315
+         0      1       0  3    1.09861
+         1      0       0  4    1.38629
+         0      0       1  5    1.60944
+  Terms:
+    &#39;b&#39; (columns 0:3)
+    &#39;a&#39; (column 3)
+    &#39;np.log(a)&#39; (column 4)
+</pre></div>
+</div>
+</div>
+<p>You’ll notice that now the constant array is gone and it is replaced with a dummy array. Again this is now possible because patsy wants to guarantee that each column in this matrix is linearly independant of eachother.</p>
+<p>The formula syntax is pretty powerful, if you’d like to learn we refer you to <a class="reference external" href="https://patsy.readthedocs.io/en/latest/formulas.html">formulas</a> documentation.</p>
+</div>
+<div class="section" id="Repeating-Basis-Function-Transformer">
+<h2>Repeating Basis Function Transformer<a class="headerlink" href="#Repeating-Basis-Function-Transformer" title="Permalink to this headline">¶</a></h2>
+<p>Some variables are of a circular nature. For example, the days of the year, 1-Jan-2019 (day 1) is just as close to 2-Jan-2019 (day 2) as it is to 31-Dec-2018 (day 365). If you would encode day of year numerically you would lose this information, as 1 close 2 to but far from 365. The repeating basis function transformer can remedy this problem.</p>
+<p>The transformer selects a column and transforms it with a given number of repeating (radial) basis functions, which have a bell curve shape. The basis functions are equally spaced over the input range. The key feature of repeating basis funtions is that they are continuous when moving from the max to the min of the input range. As a result these repeating basis functions can capture how close each datapoint is to the center of each repeating basis function, even when the input data has a
+circular nature.</p>
+<div class="section" id="Example">
+<h3>Example<a class="headerlink" href="#Example" title="Permalink to this headline">¶</a></h3>
+<p>Let’s make some random data to start with. We have input data <code class="docutils literal notranslate"><span class="pre">day</span></code>, <code class="docutils literal notranslate"><span class="pre">day_of_year</span></code> and target <code class="docutils literal notranslate"><span class="pre">y</span></code>.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre>
+<span></span>import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+%matplotlib inline
+
+# generate features
+X = pd.DataFrame()
+X[&#39;day&#39;] = np.arange(4*365)
+X[&#39;day_of_year&#39;] = 1 + X[&#39;day&#39;] % 365
+
+# generate target
+signal1 = 4 + 3*np.sin(X[&#39;day&#39;]/365*2*np.pi)
+signal2 = 4 * np.sin(X[&#39;day&#39;]/365*4*np.pi+365/2)
+noise = np.random.normal(0, 0.9, len(X[&#39;day&#39;]))
+y = signal1 + signal2 + noise
+
+# plot
+fig = plt.figure(figsize=(17,3))
+ax = fig.add_subplot(111)
+ax.plot(X[&#39;day&#39;],y);
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="_images/preprocessing_18_0.png" src="_images/preprocessing_18_0.png" />
+</div>
+</div>
+<p>Let’s create repeating basis functions based on <code class="docutils literal notranslate"><span class="pre">day_of_year</span></code></p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre>
+<span></span>from sklego.preprocessing import RepeatingBasisFunction
+
+N_PERIODS = 4
+rbf = RepeatingBasisFunction(n_periods=N_PERIODS,
+                             remainder=&#39;passthrough&#39;,
+                             column=&#39;day_of_year&#39;,
+                             input_range=(1,365))
+rbf.fit(X)
+Xt = rbf.transform(X)
+</pre></div>
+</div>
+</div>
+<p>Now let’s plot our transformed features</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre>
+<span></span>fig, axes = plt.subplots(nrows=Xt.shape[1], figsize=(17,12))
+for i in range(Xt.shape[1]):
+    axes[i].plot(X[&#39;day&#39;], Xt[:,i])
+plt.show()
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="_images/preprocessing_22_0.png" src="_images/preprocessing_22_0.png" />
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">day_of_year</span></code> feature has been replaced with <code class="docutils literal notranslate"><span class="pre">N_PERIODS</span></code> repeating basis functions. These are bell curves that are equidistant over the 1-365 range. Each curve captures the information of “being close to” a particular <code class="docutils literal notranslate"><span class="pre">day_of_year</span></code>. For example, the curve in the top row captures how close a day is to new year’s day. It peaks on day 1 with a value of 1 and smoothly drops at an equal rate in December and in the rest of January.</p>
+<p>Note, how the <code class="docutils literal notranslate"><span class="pre">day</span></code> feature still exists, in the transformed feature set as a result of the <code class="docutils literal notranslate"><span class="pre">remainder='passthrough'</span></code> setting. The default setting <code class="docutils literal notranslate"><span class="pre">remainder='drop'</span></code> will only keep the repeating basis functions and drop all columns of the original dataset.</p>
+</div>
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="debug_pipeline.html" class="btn btn-neutral float-right" title="Debug pipeline" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="timegapsplit.html" class="btn btn-neutral float-left" title="Cross Validation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2019, Vincent, Matthijs and ManyOthers[tm]
+      
+        <span class="commit">
+          Revision <code>89cb83d6</code>.
+        </span>
+      
+
+    </p>
+  </div>
+  Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> Read the Docs</span>
+      v: latest
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      <dl>
+        <dt>Versions</dt>
+        
+          <dd><a href="/en/latest/">latest</a></dd>
+        
+          <dd><a href="/en/stable/">stable</a></dd>
+        
+      </dl>
+      <dl>
+        <dt>Downloads</dt>
+        
+          <dd><a href="//readthedocs.org/projects/scikit-lego/downloads/htmlzip/latest/">html</a></dd>
+        
+      </dl>
+      <dl>
+        <dt>On Read the Docs</dt>
+          <dd>
+            <a href="//readthedocs.org/projects/scikit-lego/?fromdocs=scikit-lego">Project Home</a>
+          </dd>
+          <dd>
+            <a href="//readthedocs.org/builds/scikit-lego/?fromdocs=scikit-lego">Builds</a>
+          </dd>
+      </dl>
+      <hr/>
+      Free document hosting provided by <a href="http://www.readthedocs.org">Read the Docs</a>.
+
+    </div>
+  </div>
+
+
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+ 
+<script>
+  (function (w,d,s,o,f,js,fjs) {
+  w[o] = w[o] || function () { (w[o].q = w[o].q || []).push(arguments) };
+  js = d.createElement(s), fjs = d.getElementsByTagName(s)[0];
+  js.id = o; js.src = f; js.async = 1; fjs.parentNode.insertBefore(js, fjs);
+  }(window, document, 'script', 'plausible', 'https://plausible.io/js/p.js'));
+
+  plausible('page')
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,430 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>scikit-lego &mdash; scikit-lego 0.3.0 documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <script type="text/javascript" src="_static/js/modernizr.min.js"></script>
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script type="text/javascript" src="_static/jquery.js"></script>
+        <script type="text/javascript" src="_static/underscore.js"></script>
+        <script type="text/javascript" src="_static/doctools.js"></script>
+        <script type="text/javascript" src="_static/language_data.js"></script>
+        <script type="text/javascript" src="https://assets.readthedocs.org/static/javascript/readthedocs-doc-embed.js"></script>
+        <script async="async" type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-AMS-MML_HTMLorMML"></script>
+        <script type="text/x-mathjax-config">MathJax.Hub.Config({"tex2jax": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true, "ignoreClass": "document", "processClass": "math|output_area"}})</script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/css/custom.css" type="text/css" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Installation" href="install.html" /> 
+
+<!-- RTD Extra Head -->
+
+<!-- 
+Always link to the latest version, as canonical.
+http://docs.readthedocs.org/en/latest/canonical.html
+-->
+<link rel="canonical" href="https://scikit-lego.readthedocs.io/en/latest/" />
+
+<link rel="stylesheet" href="https://assets.readthedocs.org/static/css/readthedocs-doc-embed.css" type="text/css" />
+
+<script type="text/javascript" src="_static/readthedocs-data.js"></script>
+
+<!-- Add page-specific data, which must exist in the page js, not global -->
+<script type="text/javascript">
+READTHEDOCS_DATA['page'] = "index"
+READTHEDOCS_DATA['source_suffix'] = ".rst"
+</script>
+
+<script type="text/javascript" src="https://assets.readthedocs.org/static/javascript/readthedocs-analytics.js"></script>
+
+<!-- end RTD <extrahead> -->
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="#" class="icon icon-home"> scikit-lego
+          
+
+          
+          </a>
+
+          
+            
+            
+            
+              <div class="version">
+                latest
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <p class="caption"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contribution.html">Contribution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mixture-methods.html">Mixture Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="naive-bayes.html">Naive Bayes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="meta.html">Meta Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="meta.html#Confusion-Balancer">Confusion Balancer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fairness.html">Fairness</a></li>
+<li class="toctree-l1"><a class="reference internal" href="timegapsplit.html">Cross Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preprocessing.html">Preprocessing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="debug_pipeline.html">Debug pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pandas_pipeline.html">Pandas pipelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/modules.html">API Reference</a></li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">scikit-lego</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="#">Docs</a> &raquo;</li>
+        
+      <li>scikit-lego</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+            
+              <a href="https://github.com/koaning/scikit-lego/blob/master/doc/index.rst" class="fa fa-github"> Edit on GitHub</a>
+            
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  
+<style>
+/* CSS overrides for sphinx_rtd_theme */
+
+/* 24px margin */
+.nbinput.nblast,
+.nboutput.nblast {
+    margin-bottom: 19px;  /* padding has already 5px */
+}
+
+/* ... except between code cells! */
+.nblast + .nbinput {
+    margin-top: -19px;
+}
+
+.admonition > p:before {
+    margin-right: 4px;  /* make room for the exclamation icon */
+}
+
+/* Fix math alignment, see https://github.com/rtfd/sphinx_rtd_theme/pull/686 */
+.math {
+    text-align: unset;
+}
+</style>
+<div class="section" id="scikit-lego">
+<h1>scikit-lego<a class="headerlink" href="#scikit-lego" title="Permalink to this headline">¶</a></h1>
+<img alt="_images/logo.png" src="_images/logo.png" />
+<p>We love scikit learn but very often we find ourselves writing
+custom transformers, metrics and models. The goal of this project
+is to attempt to consolidate these into a package that offers
+code quality/testing. This project is a collaboration between
+multiple companies in the Netherlands. Note that we’re not formally
+affiliated with the scikit-learn project at all.</p>
+<div class="section" id="disclaimer">
+<h2>Disclaimer<a class="headerlink" href="#disclaimer" title="Permalink to this headline">¶</a></h2>
+<p>LEGO® is a trademark of the LEGO Group of companies which does not
+sponsor, authorize or endorse this project. Also note this package,
+albeit designing to be used on top of scikit-learn, is not associated with
+that project in any formal manner.</p>
+<p>The goal of the package is to allow you to joyfully build with
+new building blocks that are scikit-learn compatible.</p>
+</div>
+<div class="section" id="installation">
+<h2>Installation<a class="headerlink" href="#installation" title="Permalink to this headline">¶</a></h2>
+<p>Install <cite>scikit-lego</cite> via pip with</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip install scikit-lego
+</pre></div>
+</div>
+<p>Alternatively you can fork/clone and run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip install --editable .
+</pre></div>
+</div>
+</div>
+<div class="section" id="usage">
+<h2>Usage<a class="headerlink" href="#usage" title="Permalink to this headline">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">sklego.transformers</span> <span class="kn">import</span> <span class="n">RandomAdder</span>
+
+<span class="kn">from</span> <span class="nn">sklearn.preprocessing</span> <span class="kn">import</span> <span class="n">StandardScaler</span>
+<span class="kn">from</span> <span class="nn">sklearn.linear_model</span> <span class="kn">import</span> <span class="n">LogisticRegression</span>
+<span class="kn">from</span> <span class="nn">sklearn.pipeline</span> <span class="kn">import</span> <span class="n">Pipeline</span>
+
+<span class="o">...</span>
+
+<span class="n">mod</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">([</span>
+    <span class="p">(</span><span class="s2">&quot;scale&quot;</span><span class="p">,</span> <span class="n">StandardScaler</span><span class="p">()),</span>
+    <span class="p">(</span><span class="s2">&quot;random_noise&quot;</span><span class="p">,</span> <span class="n">RandomAdder</span><span class="p">()),</span>
+    <span class="p">(</span><span class="s2">&quot;model&quot;</span><span class="p">,</span> <span class="n">LogisticRegression</span><span class="p">(</span><span class="n">solver</span><span class="o">=</span><span class="s1">&#39;lbfgs&#39;</span><span class="p">))</span>
+<span class="p">])</span>
+
+<span class="o">...</span>
+</pre></div>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contribution.html">Contribution</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="contribution.html#before-you-make-a-new-feature">Before You Make a New Feature</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contribution.html#when-writing-a-new-feature">When Writing a New Feature</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contribution.html#unit-tests">Unit Tests</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="mixture-methods.html">Mixture Methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="mixture-methods.html#classification">Classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mixture-methods.html#outlier-detection">Outlier Detection</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="naive-bayes.html">Naive Bayes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="naive-bayes.html#example">Example</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="meta.html">Meta Models</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="meta.html#Thresholder">Thresholder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="meta.html#Grouped-Estimation">Grouped Estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="meta.html#Decayed-Estimation">Decayed Estimation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="meta.html#Confusion-Balancer">Confusion Balancer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fairness.html">Fairness</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="fairness.html#Measuring-fairness-for-Regression">Measuring fairness for Regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fairness.html#Measuring-fairness-for-Classification">Measuring fairness for Classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fairness.html#Data-preprocessing">Data preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fairness.html#Model-constraints">Model constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fairness.html#Demographic-Parity-Classifier">Demographic Parity Classifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fairness.html#Equal-opportunity">Equal opportunity</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="timegapsplit.html">Cross Validation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="timegapsplit.html#TimeGapSplit">TimeGapSplit</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="preprocessing.html">Preprocessing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="preprocessing.html#Estimators-as-Transformers">Estimators as Transformers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="preprocessing.html#Column-Capping">Column Capping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="preprocessing.html#Patsy-Formulas">Patsy Formulas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="preprocessing.html#Repeating-Basis-Function-Transformer">Repeating Basis Function Transformer</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="debug_pipeline.html">Debug pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="debug_pipeline.html#Log-statements">Log statements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="debug_pipeline.html#Set-the-log_callback-function-later">Set the <code class="docutils literal notranslate"><span class="pre">log_callback</span></code> function later</a></li>
+<li class="toctree-l2"><a class="reference internal" href="debug_pipeline.html#Custom-log_callback">Custom <code class="docutils literal notranslate"><span class="pre">log_callback</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="debug_pipeline.html#Feature-union">Feature union</a></li>
+<li class="toctree-l2"><a class="reference internal" href="debug_pipeline.html#Enough-logging">Enough logging</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="pandas_pipeline.html">Pandas pipelines</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="pandas_pipeline.html#Logging-in-method-chaining">Logging in method chaining</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api/modules.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api/API Reference.html">sklego package</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="install.html" class="btn btn-neutral float-right" title="Installation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2019, Vincent, Matthijs and ManyOthers[tm]
+      
+        <span class="commit">
+          Revision <code>89cb83d6</code>.
+        </span>
+      
+
+    </p>
+  </div>
+  Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> Read the Docs</span>
+      v: latest
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      <dl>
+        <dt>Versions</dt>
+        
+          <dd><a href="/en/latest/">latest</a></dd>
+        
+          <dd><a href="/en/stable/">stable</a></dd>
+        
+      </dl>
+      <dl>
+        <dt>Downloads</dt>
+        
+          <dd><a href="//readthedocs.org/projects/scikit-lego/downloads/htmlzip/latest/">html</a></dd>
+        
+      </dl>
+      <dl>
+        <dt>On Read the Docs</dt>
+          <dd>
+            <a href="//readthedocs.org/projects/scikit-lego/?fromdocs=scikit-lego">Project Home</a>
+          </dd>
+          <dd>
+            <a href="//readthedocs.org/builds/scikit-lego/?fromdocs=scikit-lego">Builds</a>
+          </dd>
+      </dl>
+      <hr/>
+      Free document hosting provided by <a href="http://www.readthedocs.org">Read the Docs</a>.
+
+    </div>
+  </div>
+
+
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+ 
+<script>
+  (function (w,d,s,o,f,js,fjs) {
+  w[o] = w[o] || function () { (w[o].q = w[o].q || []).push(arguments) };
+  js = d.createElement(s), fjs = d.getElementsByTagName(s)[0];
+  js.id = o; js.src = f; js.async = 1; fjs.parentNode.insertBefore(js, fjs);
+  }(window, document, 'script', 'plausible', 'https://plausible.io/js/p.js'));
+
+  plausible('page')
+</script>
+
+
+</body>
+</html>
