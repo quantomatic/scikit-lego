@@ -1,0 +1,2 @@
+# scikit-lego
+Documentation project
